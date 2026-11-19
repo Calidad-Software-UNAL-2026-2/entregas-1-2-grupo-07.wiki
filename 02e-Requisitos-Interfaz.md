@@ -3,7 +3,7 @@
 _Interacciones con otros sistemas o servicios mencionados o inferidos
 (APIs, pasarelas de pago, servicios de notificación, etc.)._
 
-| ID | Interfaz | Con quién | Descripción |
+|  ID  | Interfaz | Con quién | Descripción |
 | --- | --- | --- | --- |
 | RI-01 | Interfaz web del organizador | Organizador | Gestión de eventos, registro, agenda, proveedores y presupuesto. Intuitiva y adaptable a móvil. |
 | RI-02 | Interfaz web del asistente | Asistente | Registro, información del evento, agenda, pase digital y encuesta. Prioriza uso móvil. |
