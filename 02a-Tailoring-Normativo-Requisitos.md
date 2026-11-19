@@ -115,3 +115,81 @@ Para sus ejercicios de *tailoring* (Pasos 5, 6 y 7), repitan esta estructura:
 1. **Introduzcan** el proceso y sus documentos complementarios.
 2. **Adapten** cada norma con una tabla de decisiones (se aplica / parcial / no se aplica) y **justifiquen** cada decisión.
 3. **Narren** cómo se ejecutaría el proceso en un caso concreto, citando cada cláusula seleccionada.
+
+---
+
+## 2. Actores
+
+| Actor | Tipo | Rol en el sistema |
+| --- | --- | --- |
+| Organizador de eventos | Primario | Crea y gestiona eventos, invitaciones, agenda, proveedores y registro de asistentes. Puede ser un profesional independiente o una empresa. |
+| Asistente | Primario | Se registra en línea, recibe notificaciones y su pase digital, consulta información del evento y da feedback post-evento. |
+| Administrador de la plataforma | Primario | Supervisa la actividad desde un panel de control, gestiona usuarios y genera informes de rendimiento. |
+| Proveedor | Primario | Ofrece servicios para eventos (catering, sonido, logística, etc.) y es vinculado a eventos por el organizador. |
+| Patrocinador | Primario | Empresa que financia eventos. Carga y gestiona sus recursos publicitarios (banners, logotipos, enlaces), los asocia a los eventos que financia según su categoría de patrocinio y consulta métricas de impresiones y clics. |
+| Personal logístico del organizador | Secundario | Escanea y valida los códigos QR en los puntos de ingreso desde dispositivos móviles. |
+| Pasarela de pagos | Sistema externo *(supuesto)* | Procesa pagos de inscripción si el evento es de pago. |
+| Servicio de notificaciones | Sistema externo *(supuesto)* | Envía correos, SMS o notificaciones push. |
+| Servicio de mapas | Sistema externo *(supuesto)* | Muestra y valida la ubicación de los eventos. |
+| Proveedor de autenticación multifactor | Sistema externo *(supuesto)* | Gestiona el segundo factor de autenticación. |
+
+Los actores se cruzaron con la extensión del Paso 1: el patrocinador pasa a ser actor principal y se añade el personal logístico del organizador, que opera la validación de accesos.
+
+## 3. Necesidades del negocio
+
+**Problema.** Organizar un evento exige coordinar tareas, presupuestos, proveedores y asistentes con mucho detalle. Si se hace mal, la experiencia es negativa para organizadores y asistentes. Hoy no existe una solución integral que cubra todo el ciclo de vida del evento.
+
+**Oportunidad.** Una plataforma que centralice la información y facilite la planificación y ejecución, con una interfaz intuitiva, puede transformar la gestión de eventos y mejorar la interacción entre todos los actores.
+
+| ID | Necesidad del negocio | Indicador |
+| --- | --- | --- |
+| NEG-01 | Centralizar en una sola plataforma todas las etapas del ciclo de vida de un evento. | Cobertura de planificación, registro, proveedores, agenda y evaluación. |
+| NEG-02 | Reducir la dificultad de coordinar tareas y actores. | Todas las gestiones del evento se hacen dentro de la plataforma. |
+| NEG-03 | Gestionar presupuestos y optimizar recursos. | Presupuesto y gastos visibles por evento. |
+| NEG-04 | Incrementar la participación y la satisfacción de los asistentes. | SUS ≥ 80; resultados de la encuesta post-evento. |
+| NEG-05 | Entregar un prototipo funcional en un periodo de seis meses. | Prototipo probado y listo para lanzamiento. |
+| NEG-06 | Lograr una adopción rápida en los primeros seis meses tras el lanzamiento. | Meta numérica no definida en la fuente. |
+| NEG-07 | Evolucionar el producto con retroalimentación continua de los usuarios. | Ciclos de desarrollo ágil con revisión de feedback. |
+| NEG-08 | Viabilizar el modelo comercial de los eventos dando a los patrocinadores un espacio propio y evidencia de retorno. | Impresiones y clics visibles para cada patrocinador por evento. |
+| NEG-09 | Cerrar el ciclo de vida del evento con control de acceso en sitio: evitar filas y suplantaciones, y asegurar que solo los asistentes efectivos den feedback. | Validación de ingreso < 300 ms; ningún pase usado más de una vez. |
+
+## 4. Necesidades de los interesados
+
+| ID | Actor | Necesidad | Atiende |
+| --- | --- | --- | --- |
+| NI-01 | Organizador | Crear y configurar eventos de forma rápida (fecha, lugar, agenda). | NEG-01, NEG-02 |
+| NI-02 | Organizador | Controlar invitaciones y el registro de asistentes. | NEG-02 |
+| NI-03 | Organizador | Coordinar proveedores y controlar el presupuesto. | NEG-02, NEG-03 |
+| NI-04 | Organizador | Evaluar el éxito del evento con feedback e informes. | NEG-04, NEG-07 |
+| NI-05 | Asistente | Registrarse fácilmente en línea y recibir confirmación. | NEG-04 |
+| NI-06 | Asistente | Acceder a información actualizada y recibir notificaciones del evento. | NEG-04 |
+| NI-07 | Asistente | Dar su opinión después del evento. | NEG-04, NEG-07 |
+| NI-08 | Asistente | Usar la plataforma desde cualquier dispositivo y de forma accesible. | NEG-04, NEG-06 |
+| NI-09 | Administrador | Supervisar la actividad de la plataforma y gestionar usuarios. | NEG-01 |
+| NI-10 | Administrador | Generar informes sobre el rendimiento de los eventos. | NEG-04, NEG-07 |
+| NI-11 | Proveedor | *(supuesto)* Darse a conocer y recibir solicitudes claras de los organizadores. | NEG-02 |
+| NI-12 | Patrocinador | Cargar y gestionar sus recursos publicitarios y asociarlos a los eventos que financia según su categoría de patrocinio. | NEG-08 |
+| NI-13 | Patrocinador | Consultar en tiempo real impresiones y clics para evaluar el impacto comercial de su participación. | NEG-08 |
+| NI-14 | Asistente | Contar con un pase digital único que le permita ingresar al evento sin filas. | NEG-04, NEG-09 |
+| NI-15 | Personal logístico | Validar ingresos de forma rápida desde un móvil, incluso sin conexión a internet. | NEG-09 |
+| NI-16 | Organizador | Controlar el aforo, prevenir entradas fraudulentas y registrar la asistencia efectiva. | NEG-09 |
+
+## 6. Requisitos de interfaz
+
+| ID | Interfaz | Con quién | Descripción |
+| --- | --- | --- | --- |
+| RI-01 | Interfaz web del organizador | Organizador | Gestión de eventos, registro, agenda, proveedores y presupuesto. Intuitiva y adaptable a móvil. |
+| RI-02 | Interfaz web del asistente | Asistente | Registro, información del evento, agenda, pase digital y encuesta. Prioriza uso móvil. |
+| RI-03 | Panel de control | Administrador | Supervisión, usuarios e informes. |
+| RI-04 | Interfaz del proveedor | Proveedor | Perfil de servicios y gestión de solicitudes. |
+| RI-05 | API interna frontend–backend | Sistema | Comunicación entre React y el backend con PostgreSQL. *(supuesto: API REST en JSON sobre HTTPS)* |
+| RI-06 | Pasarela de pagos | Servicio externo | *(supuesto)* Cobro de inscripciones de eventos de pago. |
+| RI-07 | Notificaciones | Servicio externo | Envío de correos, SMS o push para confirmaciones, recordatorios, cambios y entrega del pase. |
+| RI-08 | Servicio de mapas | Servicio externo | *(supuesto)* Visualización y validación del lugar del evento. |
+| RI-09 | Autenticación multifactor | Servicio externo | Segundo factor mediante aplicación autenticadora o SMS. |
+| RI-10 | Exportación de datos | Usuario | Listas de asistentes e informes en CSV o PDF. Agenda exportable a calendario *(supuesto)*. |
+| RI-11 | Espacio del patrocinador | Patrocinador | Carga de recursos, asociación a eventos y tablero de métricas de impresiones y clics. |
+| RI-12 | Espacios publicitarios en vistas del evento | Asistente | Zonas de la vista del evento que muestran banners y logotipos con carga asíncrona y enlaces promocionales. |
+| RI-13 | Pase digital con QR | Asistente | Pase único visible y descargable desde la cuenta del asistente y enviado por correo. |
+| RI-14 | Validación de accesos desde móvil | Personal logístico | Pantalla móvil de escaneo y validación de QR en los puntos de ingreso, con resultado inmediato y modo sin conexión. |
+| RI-15 | Cámara del dispositivo móvil | Dispositivo | Lectura de códigos QR con la cámara del móvil del personal logístico. |
