@@ -71,11 +71,38 @@
 
 ## 5. EDT / WBS
 
-_Herramienta libre (diagrams.net, PowerPoint, Excel, a mano, etc.).
-Arrastra la imagen/captura directamente a este editor — GitHub la sube
-y genera el enlace automáticamente._
+La EDT está organizada por el **ciclo de vida seleccionado** ([[04c-Modelo-Ciclo-Vida]]): gestión del proyecto, Fase 0, cuatro incrementos y Transición. Los nodos de nivel 3 son entregables concretos (ver diccionario) y los hitos H1 a H6 son la base de los Milestones del Paso 6.
 
-<!-- Arrastra aquí la imagen del EDT -->
+![EDT / WBS de EventMaster organizada por fases del ciclo de vida]
+![alt text](image.png)
+
+_Figura 1. EDT/WBS: gestión del proyecto, Fase 0, cuatro incrementos y Transición. Los rombos amarillos (H1 a H6) son los hitos que se convertirán en Milestones en el Paso 6._
+
+Archivo editable de la figura: (se abre en <https://drive.google.com/file/d/1R2cl57PQlRV6g8fh8jEEKkAct9HAY2a1/view?usp=sharing>).
+
+### Diccionario de la EDT (entregables)
+
+Los nodos de nivel 3 son **entregables**, no actividades. Cada uno indica el proceso del mapa del Paso 3 que lo produce; las actividades para obtenerlos se detallan en el cronograma del Paso 6.
+
+| Código | Entregable | Proceso del Paso 3 que lo produce |
+|---|---|---|
+| 1.1.1 | PMP, declaración de alcance, EDT, modelo de ciclo de vida y contrato | Planificación del Proyecto |
+| 1.1.2 | Registro de riesgos: introducción con _tailoring_ e issues `[RSG-XX]` | Gestión de Riesgos |
+| 1.1.3 | Estimación (FPA y Planning Poker), cronograma (PERT, ruta crítica, Gantt en Roadmap), presupuesto y curva S | Planificación del Proyecto |
+| 1.1.4 | Reportes de estado por incremento y solicitudes de cambio resueltas | Evaluación y Control del Proyecto |
+| 1.1.5 | Repositorio y wiki versionados, índice de entregables y líneas base etiquetadas | Gestión de la Configuración y Gestión de la Información |
+| 1.1.6 | Registros de revisión cruzada y lista de no conformidades | Aseguramiento de la Calidad |
+| 1.2.1 | Línea base de requisitos: actores, necesidades, interfaces, y módulos, RF y RNF en Issues | Definición de Requisitos |
+| 1.2.2 | Vistas de arquitectura, modelo entidad-relación (PostgreSQL), especificación de endpoints y prototipos UI/UX | Arquitectura y Diseño |
+| 1.2.3 | Plan y casos de prueba, criterios de aceptación por incremento (se elabora aquí como insumo de la verificación) | Arquitectura y Diseño / Verificación y Validación |
+| 1.3.1 · 1.4.1 · 1.5.1 · 1.6.1 | Módulos del incremento construidos: componentes funcionales, migraciones y pruebas unitarias | Implementación |
+| 1.3.2 · 1.4.2 · 1.5.2 · 1.6.2 | Incremento integrado en staging, con pruebas de integración y de regresión (en el incremento 4, el sistema completo) | Integración |
+| 1.3.3 · 1.4.3 · 1.5.3 · 1.6.3 | Reporte de pruebas, defectos corregidos y acta de validación (en el incremento 4, incluye pruebas de carga y de RNF) | Verificación y Validación |
+| 1.3.4 · 1.4.4 · 1.5.4 · 1.6.4 | Acta de revisión del incremento, backlog repriorizado y solicitudes de cambio | Revisión del incremento (con Evaluación y Control) |
+| 1.7.1 | Entorno de producción con alta disponibilidad | Transición |
+| 1.7.2 | Aplicación y base de datos desplegadas | Transición |
+| 1.7.3 | Guías de usuario y acta de entrega al cliente | Transición |
+| 1.7.4 | Monitoreo de incidencias (MTTR < 24 h) y canales de retroalimentación activos | Transición |
 
 ## 6. Índice de entregables del proyecto
 
