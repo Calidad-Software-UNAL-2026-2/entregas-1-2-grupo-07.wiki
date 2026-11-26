@@ -15,15 +15,55 @@
 
 | Tipo | Restricción |
 | ---- | ----------- |
-|      |             |
+| Tiempo | Periodo estimado de seis meses (≈ 26 semanas), que incluye la fase inicial de investigación y diseño, el desarrollo por incrementos y las pruebas previas al lanzamiento. |
+| Tecnológica | Frontend en un framework web moderno (React) y base de datos PostgreSQL. API REST en JSON sobre HTTPS _(supuesto del equipo, RI-05)_. |
+| Tecnológica | Compatibilidad con dispositivos móviles y distintos navegadores. Lectura de QR desde la cámara del móvil, con modo sin conexión y almacenamiento local cifrado. |
+| Tecnológica | Dependencia de servicios externos _(supuestos)_: pasarela de pagos, notificaciones (correo/SMS/push), mapas y proveedor de autenticación multifactor (RI-06 a RI-09). |
+| Recursos humanos | Equipo de 5 integrantes; cada uno lidera y debe poder defender un ejercicio de _tailoring_. Ningún artefacto es propiedad de una sola persona (revisión cruzada). |
+| Gestión | El proyecto se gestiona con las herramientas de GitHub (wiki, Issues, Project, Actions). El PMP sigue la ISO/IEC/IEEE 16326:2009 y el modelo de ciclo de vida es iterativo e incremental. |
+| Calidad | Umbrales de los requisitos no funcionales del enunciado y de las extensiones: 500 ms (`RNF-02`), 400 ms en banners de patrocinadores (`RNF-13`), 300 ms en validación QR (`RNF-14`), 3 s de carga (`RNF-01`), 99.9 % de disponibilidad (`RNF-03`). |
+| Alcance de entrega | El resultado es un **prototipo funcional**, no un producto con soporte de largo plazo. |
+| Presupuesto | El enunciado no fija un monto; se define en el Paso 6 (presupuesto con reservas y curva S). |
 
 ## 3. Qué entra en el alcance
 
--
+**Fase de investigación y diseño inicial**
+- Definición de requisitos: actores, necesidades, requisitos funcionales y no funcionales, y de interfaz.
+- Arquitectura y diseño: arquitectura frontend–backend, modelo de datos en PostgreSQL, esquema offline cifrado, especificación de la API y prototipos de interfaz accesibles.
+
+**Producto (prototipo funcional), por módulo**
+- `MOD-00` Transversal: requisitos globales del sistema (rendimiento, seguridad, accesibilidad, disponibilidad, compatibilidad).
+- `MOD-01` Gestionar usuarios y perfiles, incluida la autenticación multifactor.
+- `MOD-02` Gestionar eventos (fecha, lugar, configuración).
+- `MOD-03` Gestionar registro de asistentes e invitaciones.
+- `MOD-04` Gestionar proveedores.
+- `MOD-05` Planificar agenda y horarios.
+- `MOD-06` Gestionar presupuesto.
+- `MOD-07` Notificaciones.
+- `MOD-08` Retroalimentación y satisfacción (encuesta post-evento).
+- `MOD-09` Administración y reportes (panel de control, usuarios, informes).
+- `MOD-10` Patrocinadores y visibilidad de marca _(extensión del equipo)_.
+- `MOD-11` Acreditación digital y control de acceso en sitio por QR, con modo offline _(extensión del equipo)_.
+
+**Integraciones:** pasarela de pagos, notificaciones, mapas, autenticación multifactor y cámara del dispositivo móvil, probadas contra entornos de prueba (_sandbox_) de los servicios.
+
+**Calidad y entrega**
+- Pruebas por incremento: unitarias, de integración, funcionales, de carga y rendimiento, de seguridad, de usabilidad (SUS) y de accesibilidad.
+- Despliegue del prototipo en un entorno productivo con alta disponibilidad y monitoreo de incidencias.
+- Documentación de usuario, acta de entrega y canales de retroalimentación de usuarios.
+
+**Gestión:** PMP, registro de riesgos, estimación, cronograma, presupuesto, caracterización de procesos y contrato.
 
 ## 4. Qué NO entra en el alcance
 
--
+- **Operación, mantenimiento a largo plazo y retiro** del sistema después de la entrega (coherente con los procesos excluidos en [[03a-Mapa-Procesos-Caracterizacion]]), así como el soporte post-garantía.
+- **Evolución posterior al lanzamiento:** nuevas funcionalidades derivadas de la retroalimentación de usuarios reales tras la Transición. El modelo las contempla, pero no forman parte de este contrato.
+- **Cumplimiento de la meta de adopción rápida** en los primeros seis meses posteriores al lanzamiento: depende de la estrategia comercial del cliente y no tiene meta numérica en el enunciado.
+- **Marketing, ventas y campañas de captación** de organizadores o asistentes.
+- **Desarrollo propio** de la pasarela de pagos, del servicio de notificaciones, de mapas o de autenticación multifactor: se integran servicios existentes. _(Las licencias, tarifas y cuentas de terceros en producción quedan a cargo del cliente.)_
+- **Aplicaciones móviles nativas** publicadas en tiendas: el acceso móvil, incluido el escaneo QR, se hace desde la web adaptable. _(Decisión del equipo a validar.)_
+- **Hardware:** lectores de QR dedicados, impresión de credenciales físicas o dispositivos para el personal logístico.
+- **Internacionalización** a varios idiomas y **analítica avanzada o predictiva** más allá de los informes definidos. _(Decisión del equipo.)_
 
 > Los criterios de aceptación y las exclusiones no se redactan como
 > secciones separadas: quedan cubiertos implícitamente por los
