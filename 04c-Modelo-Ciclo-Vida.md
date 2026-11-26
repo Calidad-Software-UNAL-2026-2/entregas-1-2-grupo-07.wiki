@@ -82,6 +82,44 @@ La asignación sigue dos criterios: **dependencias** entre módulos y **reducir 
 | 4 · Patrocinadores y consolidación | 21–24 | `MOD-10` patrocinadores y visibilidad de marca, `MOD-09` administración y reportes, pruebas de carga y endurecimiento de `RNF` | Los reportes necesitan datos de todos los módulos; el módulo de patrocinadores es independiente y no bloquea el flujo principal. |
 | Transición | 25–26 | — | Despliegue, monitoreo y entrega. |
 
-## Justificación
+## 4. Justificación
 
-_(por qué este modelo se adapta al dominio y alcance del proyecto)_
+### 4.1 Lo que dice el enunciado de EventMaster
+
+El enunciado ya describe el modelo:
+
+- _"con una fase de investigación y diseño inicial que dará paso al desarrollo ágil del software"_ → **Fase 0 seguida de incrementos**.
+- _"La evolución del producto se basará en la retroalimentación continua de los usuarios a lo largo de su desarrollo"_ → **revisiones de incremento con retroalimentación** que modifican el backlog (iterativo).
+- _"se adapten a las necesidades cambiantes de los organizadores"_ → los requisitos **no se congelan** del todo; hay un cauce de cambios.
+- _"un prototipo funcional que, tras la fase de pruebas, se lanzará al mercado"_ → cada incremento pasa por Verificación y Validación y solo el producto validado entra a Transición.
+- _"período estimado de seis meses"_ → plazo cerrado, que obliga a priorizar y entregar por partes.
+
+### 4.2 Lo que dicta el dominio
+
+- **Módulos separables con dependencias claras:** los 11 módulos se pueden agrupar y entregar en orden sin que cada uno espere a que todos los demás estén listos.
+- **Riesgos técnicos que conviene validar pronto:** concurrencia en picos de registro, QR offline con sincronización idempotente e integraciones externas. Un modelo en cascada los descubriría en la fase de pruebas final, ya sin tiempo para corregir.
+- **Requisitos no funcionales verificables por partes:** el umbral de 500 ms, la carga de 3 s o la accesibilidad WCAG 2.1 se pueden medir en cada incremento, no solo al final.
+- **Las dos extensiones del equipo** (patrocinadores y QR) se encajan como incrementos, sin alterar el flujo principal ya validado.
+
+### 4.3 Lo que exige la gestión
+
+- El **PMP** requiere una línea base (alcance, EDT, cronograma PERT, presupuesto). La Fase 0 la da; un modelo ágil puro, sin diseño inicial, no permitiría planificar con ese nivel de detalle.
+- El proceso **Evaluación y Control** de [[03a-Mapa-Procesos-Caracterizacion]] ya está definido "por iteración" y los hitos H1–H6 se convierten directamente en los Milestones del Paso 6.
+
+### 4.4 Modelos considerados y descartados
+
+| Modelo | Por qué no |
+|---|---|
+| Cascada | No admite la retroalimentación continua ni el cambio de necesidades que exige el enunciado; los defectos de integración y de rendimiento aparecerían tarde. |
+| Paralelo (dos o más ramas simultáneas) | No hay ramas independientes de tipo hardware/software; la rúbrica reserva `mapa-procesos-paralelo.yml` a ese caso. Con 5 integrantes y una sola base de código, el flujo es único. |
+| Espiral | Aporta gestión de riesgo por ciclo, pero con mayor sobrecarga de gestión de la que justifican 6 meses y 5 personas. El riesgo se cubre con el proceso transversal de Gestión de Riesgos. |
+| Ágil puro (Scrum sin fase inicial) | El enunciado exige una fase inicial de investigación y diseño, y el PMP exige una línea base planificable. |
+
+### 4.5 Limitaciones y adaptaciones
+
+- **Normativa:** la ISO/IEC/IEEE 12207:2017 no prescribe un modelo de ciclo de vida concreto; define procesos que se pueden aplicar de forma iterativa o recursiva. _(Antes de citarla en el PMP, verificar la cláusula exacta en el texto de la norma.)_
+- **Contexto académico:** no hay un cliente real que valide los incrementos; el rol del cliente lo asume el equipo docente en sesiones de revisión y los "usuarios" de las pruebas SUS son usuarios de prueba.
+- **Riesgo propio del modelo — creep de alcance:** que cada revisión añada requisitos. Se controla con el proceso de control de cambios (solicitud → evaluación de impacto → aprobación), que se detalla en el contrato (cláusula de cambios de alcance).
+- **Riesgo propio del modelo — diseño inicial insuficiente:** se mitiga con la Fase 0 acotada y una revisión de arquitectura al cierre de cada incremento.
+- **Cronograma:** las semanas de la tabla 3.5 son de referencia. Los valores definitivos salen de PERT y de la ruta crítica en el Paso 6.
+
