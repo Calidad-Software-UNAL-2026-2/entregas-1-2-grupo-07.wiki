@@ -104,6 +104,17 @@ Los nodos de nivel 3 son **entregables**, no actividades. Cada uno indica el pro
 | 1.7.3 | Guías de usuario y acta de entrega al cliente | Transición |
 | 1.7.4 | Monitoreo de incidencias (MTTR < 24 h) y canales de retroalimentación activos | Transición |
 
+### Hitos (base de los Milestones del Paso 6)
+
+| Hito | Descripción | Semana de referencia |
+|---|---|---|
+| H1 | Línea base de requisitos y arquitectura aprobada | 4 |
+| H2 | Incremento 1 validado: núcleo y registro | 10 |
+| H3 | Incremento 2 validado: logística y planificación | 15 |
+| H4 | Incremento 3 validado: acreditación QR y evaluación | 20 |
+| H5 | Incremento 4 validado: sistema completo | 24 |
+| H6 | Prototipo desplegado y entregado | 26 |
+
 ## 6. Índice de entregables del proyecto
 
 A continuación se enumeran todos los artefactos que componen este proyecto, dónde viven y qué contienen, a modo de índice rápido de todo el repositorio.
