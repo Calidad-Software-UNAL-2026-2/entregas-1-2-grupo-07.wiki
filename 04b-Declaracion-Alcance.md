@@ -2,9 +2,14 @@
 
 ## 1. Objetivos del proyecto
 
-| Objetivo | Descripción |
-| -------- | ----------- |
-|          |             |
+| Objetivo | Descripción | Necesidad de negocio |
+| -------- | ----------- | -------------------- |
+| **OBJ-01 (general)** | Entregar, en un periodo estimado de seis meses, un prototipo funcional, probado y listo para su lanzamiento al mercado, que centralice en una sola plataforma el ciclo de vida de un evento: planificación, registro, proveedores, agenda, presupuesto y evaluación. | NEG-01, NEG-02, NEG-05 |
+| OBJ-02 | Implementar los módulos funcionales `MOD-01` a `MOD-11`, incluidas las dos extensiones del equipo (patrocinadores y acreditación QR), con sus requisitos funcionales trazables en Issues. | NEG-01, NEG-08, NEG-09 |
+| OBJ-03 | Cumplir los requisitos no funcionales críticos: respuesta ≤ 500 ms en interacciones críticas (`RNF-02`), carga ≤ 3 s (`RNF-01`), disponibilidad 99.9 % (`RNF-03`), SUS ≥ 80 (`RNF-04`), éxito ≥ 95 % en registro y gestión de eventos (`RNF-10`), MTTR < 24 h (`RNF-11`), autenticación multifactor y cifrado de datos sensibles (`RNF-08`, `RNF-09`, `RNF-17`), más accesibilidad WCAG 2.1, escalabilidad y compatibilidad móvil/navegadores del enunciado. | NEG-04 |
+| OBJ-04 | Desarrollar el producto de forma iterativa e incremental, con revisión y retroalimentación al cierre de cada incremento (ver [[04c-Modelo-Ciclo-Vida]]). | NEG-07 |
+| OBJ-05 | Dejar la plataforma desplegada, con monitoreo y canales de retroalimentación de usuarios, para habilitar su adopción rápida tras el lanzamiento. | NEG-06 |
+| OBJ-06 | Gestionar el proyecto con trazabilidad completa en GitHub (wiki, Issues, Project y Actions), PMP según ISO/IEC/IEEE 16326:2009 y procesos tomados de ISO/IEC/IEEE 12207:2017 y CMMI. | — |
 
 ## 2. Restricciones del proyecto
 
