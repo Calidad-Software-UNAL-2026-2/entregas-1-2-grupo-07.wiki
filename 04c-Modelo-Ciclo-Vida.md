@@ -12,9 +12,75 @@ _Definición formal del modelo de ciclo de vida del proyecto, a partir del mapa 
 
 > Es el modelo que representa el workflow `mapa-procesos-flujo-unico.yml`: los 6 procesos clave forman **un solo flujo** (no hay ramas simultáneas), y el carácter iterativo e incremental se documenta aquí, porque un encadenamiento con `needs:` solo puede expresar una pasada lineal.
 
-## Orden y relación entre los procesos seleccionados
+## 2. Diagrama del modelo de ciclo de vida
 
-_(explicación detallada, apoyándose en el mapa de procesos del Paso 3)_
+Modelo de ciclo de vida iterativo e incremental de EventMaster
+![alt text](Ciclo-de-vida-EventMaster.drawio.png)
+
+_Figura 1. Modelo de ciclo de vida: Fase 0, incrementos 1 a 4 con sus bucles de retroalimentación, Transición y procesos transversales._
+
+Archivo editable de la figura: [Ciclo-de-vida-EventMaster.drawio] (se abre en <https://drive.google.com/file/d/14k8HPlkIbPHzgobfe3x8Jzs0373RQWCy/view?usp=sharing>).
+
+## 3. Orden y relación entre los procesos seleccionados
+
+### 3.1 Fase 0 — Investigación y diseño inicial (se ejecuta una vez)
+
+| Orden | Proceso (Paso 3) | Relación con el siguiente | Criterio de salida |
+|---|---|---|---|
+| 1 | Definición de Requisitos | Entrega la línea base de requisitos que **alimenta** a Arquitectura y Diseño. | Actores, necesidades, interfaces y `RF`/`RNF` registrados en Issues; cada `RF` con criterios de aceptación y cada `RNF` con métrica y umbral. |
+| 2 | Arquitectura y Diseño | Entrega la arquitectura y el diseño que **restringen** a Implementación. | Arquitectura frontend–backend (React / API REST / PostgreSQL), modelo de datos, esquema offline cifrado y prototipos UI/UX aprobados, más el plan de pruebas y los criterios de aceptación por incremento (insumo de Verificación y Validación). **Hito H1.** |
+
+La Fase 0 tiene un tiempo acotado (4 semanas) a propósito: se diseña lo suficiente para que los incrementos arranquen con una arquitectura estable, y lo que no se pueda decidir todavía se refina en las revisiones de incremento.
+
+### 3.2 Ciclo de cada incremento (se repite 4 veces)
+
+| Orden | Proceso (Paso 3) | Qué recibe | Qué entrega | Criterio de salida |
+|---|---|---|---|---|
+| 3 | Implementación | Historias de usuario priorizadas del incremento y el diseño de la Fase 0. | Módulos funcionales del incremento. | Historias terminadas y pruebas unitarias pasando. |
+| 4 | Integración | Módulos implementados **más** lo entregado por los incrementos anteriores y los servicios externos (pagos, notificaciones, mapas, MFA). | Sistema integrado en staging. | Pruebas de integración y de regresión pasando. |
+| 5 | Verificación y Validación | Sistema integrado, criterios de aceptación y los `RNF` que aplican al incremento. | Reporte de pruebas y defectos. | Sin defectos críticos abiertos; criterios de aceptación del incremento cumplidos. |
+| — | Revisión del incremento | Incremento validado. | Acta de revisión, backlog repriorizado y solicitudes de cambio. | Decisión explícita: continuar, ajustar requisitos/diseño o corregir. **Hito H2 a H5.** |
+
+Los **bucles** del modelo son cuatro, todos visibles en el diagrama (flechas punteadas):
+
+1. **Corrección dentro del incremento:** los defectos que detecta Verificación y Validación regresan a Implementación (`defectos a corregir`).
+2. **Siguiente incremento:** la revisión cierra el incremento y entrega a Implementación un backlog repriorizado con la retroalimentación recibida.
+3. **Cambios a la línea base:** si la revisión produce cambios de requisitos o de diseño, el control de cambios del proceso de Evaluación y Control los aprueba y se **reabre la línea base H1** (Definición de Requisitos y Arquitectura y Diseño).
+4. **Evolución post-lanzamiento:** tras la Transición, la retroalimentación de usuarios reales inicia un nuevo ciclo. Ese ciclo **queda fuera del alcance** de este contrato (ver [[04b-Declaracion-Alcance]]), pero el modelo lo contempla porque el enunciado lo exige.
+
+Cada incremento **acumula** al anterior: Integración siempre ensambla lo nuevo con lo ya entregado, de modo que el último incremento termina con el sistema completo.
+
+### 3.3 Cierre — Transición
+
+| Orden | Proceso | Relación | Criterio de salida |
+|---|---|---|---|
+| 6 | Transición | Solo arranca cuando el incremento 4 fue validado; recibe el prototipo verificado y validado. | Plataforma desplegada, monitoreo activo, documentación de usuario y acta de entrega. **Hito H6.** |
+
+### 3.4 Procesos estratégicos y de apoyo (transversales)
+
+Los 6 procesos de [[03a-Mapa-Procesos-Caracterizacion]] que no son clave **no forman parte de la secuencia**: corren durante todo el ciclo y se activan en cada iteración.
+
+| Proceso | Cómo se relaciona con el ciclo |
+|---|---|
+| Planificación del Proyecto | Produce la línea base (alcance, EDT, cronograma, presupuesto) y se actualiza al cierre de cada incremento. |
+| Evaluación y Control | Mide el avance por iteración contra los hitos y gestiona las solicitudes de cambio que nacen en la revisión. |
+| Gestión de Riesgos | Revisa el registro de riesgos al cierre de cada incremento. |
+| Gestión de la Configuración | Versiona el código y las líneas base de cada incremento. |
+| Aseguramiento de la Calidad | Revisión cruzada de artefactos y verificación de adherencia al flujo de trabajo en cada incremento. |
+| Gestión de la Información | Mantiene la wiki, el índice de entregables y la trazabilidad entre issues y wiki. |
+
+### 3.5 Distribución de módulos por incremento
+
+La asignación sigue dos criterios: **dependencias** entre módulos y **reducir pronto los riesgos técnicos** más altos. Es una propuesta que se confirma con el cronograma del Paso 6.
+
+| Incremento | Semanas (referencia) | Módulos | Razón del orden |
+|---|---|---|---|
+| Fase 0 | 1–4 | — (requisitos y diseño) | Línea base antes de construir. |
+| 1 · Núcleo y registro | 5–10 | `MOD-00` base transversal, `MOD-01` usuarios y perfiles, `MOD-02` eventos, `MOD-03` registro e invitaciones, `MOD-07` notificaciones | Es el flujo principal del enunciado (crear evento → registrarse → recibir confirmación). Valida pronto el umbral crítico de 500 ms y la concurrencia de registro. |
+| 2 · Logística y planificación | 11–15 | `MOD-04` proveedores, `MOD-05` agenda y horarios, `MOD-06` presupuesto | Dependen de que existan los eventos. La agenda debe existir antes del control de aforo por actividad. |
+| 3 · Acreditación y evaluación | 16–20 | `MOD-11` acreditación QR y control de acceso, `MOD-08` retroalimentación y satisfacción | Es el módulo de mayor riesgo (offline cifrado, sincronización idempotente, < 300 ms) y deja un incremento de margen. La encuesta depende de la asistencia efectiva registrada por QR. |
+| 4 · Patrocinadores y consolidación | 21–24 | `MOD-10` patrocinadores y visibilidad de marca, `MOD-09` administración y reportes, pruebas de carga y endurecimiento de `RNF` | Los reportes necesitan datos de todos los módulos; el módulo de patrocinadores es independiente y no bloquea el flujo principal. |
+| Transición | 25–26 | — | Despliegue, monitoreo y entrega. |
 
 ## Justificación
 
