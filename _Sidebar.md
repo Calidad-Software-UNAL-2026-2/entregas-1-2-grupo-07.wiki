@@ -20,7 +20,9 @@
 - Paso 7:
   - [[07a-Aplicacion-Normativa]]
   - [[07b-Molde-Caracterizacion-Proceso]]
-  - _(agregar aquí cada proceso caracterizado: 07c-Proceso-Nombre, 07d-Proceso-Nombre, ... mínimo tres)_
+  - [[07c-Proceso-Arquitectura-Diseno]]
+  - [[07d-Proceso-Integracion]]
+  - [[07e-Proceso-Implementacion]]
 - Paso 8:
   - [[08a-PMP]]
   - [[08b-Contrato]]
