@@ -61,7 +61,7 @@
 - **Cumplimiento de la meta de adopción rápida** en los primeros seis meses posteriores al lanzamiento: depende de la estrategia comercial del cliente y no tiene meta numérica en el enunciado.
 - **Marketing, ventas y campañas de captación** de organizadores o asistentes.
 - **Desarrollo propio** de la pasarela de pagos, del servicio de notificaciones, de mapas o de autenticación multifactor: se integran servicios existentes. _(Las licencias, tarifas y cuentas de terceros en producción quedan a cargo del cliente.)_
-- **Aplicaciones móviles nativas** publicadas en tiendas: el acceso móvil, incluido el escaneo QR, se hace desde la web adaptable. _(Decisión del equipo a validar.)_
+- **Aplicaciones móviles nativas** publicadas en tiendas: el acceso móvil, incluido el escaneo QR, se hace desde la web adaptable.
 - **Hardware:** lectores de QR dedicados, impresión de credenciales físicas o dispositivos para el personal logístico.
 - **Internacionalización** a varios idiomas y **analítica avanzada o predictiva** más allá de los informes definidos. _(Decisión del equipo.)_
 
@@ -73,7 +73,6 @@
 
 La EDT está organizada por el **ciclo de vida seleccionado** ([[04c-Modelo-Ciclo-Vida]]): gestión del proyecto, Fase 0, cuatro incrementos y Transición. Los nodos de nivel 3 son entregables concretos (ver diccionario) y los hitos H1 a H6 son la base de los Milestones del Paso 6.
 
-![EDT / WBS de EventMaster organizada por fases del ciclo de vida]
 ![alt text](image.png)
 
 _Figura 1. EDT/WBS: gestión del proyecto, Fase 0, cuatro incrementos y Transición. Los rombos amarillos (H1 a H6) son los hitos que se convertirán en Milestones en el Paso 6._
