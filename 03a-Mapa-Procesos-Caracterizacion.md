@@ -147,7 +147,7 @@ Use este bloque una vez por cada proceso seleccionado, sin importar su tipo:
 
 - **Tipo:** Clave
 - **Justificación de la selección:** Asegura que el producto construido funcione sin defectos críticos y satisfaga tanto las metas de calidad cuantitativas (RNF) como las expectativas de negocio de organizadores, asistentes, patrocinadores y personal logístico antes del lanzamiento.
-- **Entradas:** Sistema integrado, criterios de aceptación de los 54 RF y umbrales de los 17 RNF (`[RNF-01]` a `[RNF-17]`).
+- **Entradas:** Sistema integrado, criterios de aceptación de los 52 RF y umbrales de los 17 RNF (`[RNF-01]` a `[RNF-17]`).
 - **Actividades:** Ejecutar pruebas funcionales de extremo a extremo, pruebas de carga y rendimiento (tiempos de respuesta y concurrencia), pruebas de seguridad (MFA y cifrado), validación de modo *offline* QR y pruebas de usabilidad (SUS ≥ 80) y accesibilidad (WCAG 2.1).
 - **Salidas:** Reporte consolidado de pruebas, registro de defectos corregidos y acta de validación del prototipo funcional.
 - **Recursos:** Plan y casos de prueba, herramientas de pruebas de rendimiento/carga, dispositivos móviles para pruebas de campo QR, encuestas SUS.
