@@ -134,7 +134,7 @@ El detalle completo está en la hoja de cálculo adjunta (hojas **FPA**, **Plann
 
 ### Hoja de cálculo
 
-[Paso6-EventMaster-Estimacion-Cronograma-Presupuesto.xlsx](https://github.com/user-attachments/files/35628104/Paso6-EventMaster-Estimacion-Cronograma-Presupuesto.xlsx)
+[Paso6-EventMaster-Estimacion-Cronograma-Presupuesto.xlsx](https://github.com/user-attachments/files/35889817/Paso6-EventMaster-Estimacion-Cronograma-Presupuesto.xlsx)
 
 ---
 
