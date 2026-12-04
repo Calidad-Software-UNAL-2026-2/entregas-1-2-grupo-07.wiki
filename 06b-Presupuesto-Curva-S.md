@@ -6,22 +6,20 @@ Continuación de [[06a-Intro-Estimacion]]. Todas las cifras salen de la hoja de 
 
 | Concepto | Valor | Justificación |
 |---|---|---|
-| Reserva de contingencia | **$17 873 172** | Riesgos identificados (*known-unknowns*). Es la suma del valor monetario esperado (probabilidad × impacto) de los riesgos R-A a R-G de [[07a-Aplicacion-Normativa]]. El impacto se expresa en días de trabajo del equipo completo y se convierte a pesos con el costo diario del equipo ($2 336 362). Equivale al 8.1 % del costo base y forma parte de la línea base de costos. |
+| Reserva de contingencia | **$17 873 172** | Riesgos identificados (*known-unknowns*). Es la suma del valor monetario esperado (probabilidad × impacto) de los riesgos `RSG-01` a `RSG-07` del Registro de Riesgos ([[05a-Intro-Gestion-Riesgos]]). El impacto se expresa en días de trabajo del equipo completo y se convierte a pesos con el costo diario del equipo ($2 336 362). Equivale al 8.1 % del costo base y forma parte de la línea base de costos. |
 | Reserva de gestión | **$11 966 392** | Riesgos no identificados (*unknown-unknowns*): 5 % de la línea base de costos. No forma parte de la línea base; usarla requiere aprobación del director y una solicitud de cambio. |
-
-> **Provisional:** el Registro de Riesgos del Paso 5 aún no tiene issues `[RSG-XX]`. Cuando exista, se reemplazan R-A a R-G por los riesgos registrados y la hoja recalcula la contingencia.
 
 ### Cálculo de la reserva de contingencia
 
 | ID | Riesgo | Fase donde impacta | Probabilidad | Impacto (días-equipo) | Impacto (COP) | Valor monetario esperado |
 |---|---|---|---|---|---|---|
-| R-A | Picos de concurrencia en las inscripciones degradan respuesta y tasa de éxito | Incremento 1 | 30 % | 4 | $9 345 450 | $2 803 635 |
-| R-B | Fallos de red en recintos y desincronización del padrón local | Incremento 3 | 40 % | 5 | $11 681 812 | $4 672 725 |
-| R-C | Banners de patrocinadores sobrecargan las vistas del evento | Incremento 4 | 20 % | 2 | $4 672 725 | $934 545 |
-| R-D | Fallas o cambios en servicios externos (pagos, MFA, notificaciones, mapas) | Incremento 1 | 35 % | 4 | $9 345 450 | $3 270 907 |
-| R-E | Subestimación del esfuerzo de 11 módulos y 52 RF | Todo el proyecto | 30 % | 6 | $14 018 174 | $4 205 452 |
-| R-F | Vulnerabilidades que expongan datos sensibles o credenciales | Incremento 4 | 15 % | 5 | $11 681 812 | $1 752 272 |
-| R-G | Pérdida de integridad o trazabilidad de artefactos | Todo el proyecto | 10 % | 1 | $2 336 362 | $233 636 |
+| RSG-01 | Picos de concurrencia en las inscripciones degradan respuesta y tasa de éxito | Incremento 1 | 30 % | 4 | $9 345 450 | $2 803 635 |
+| RSG-02 | Fallos de red en recintos y desincronización del padrón local QR | Incremento 3 | 40 % | 5 | $11 681 812 | $4 672 725 |
+| RSG-03 | Banners de patrocinadores sobrecargan las vistas del evento | Incremento 4 | 20 % | 2 | $4 672 725 | $934 545 |
+| RSG-04 | Fallas o cambios en servicios externos (pagos, MFA, notificaciones, mapas) | Incremento 1 | 35 % | 4 | $9 345 450 | $3 270 907 |
+| RSG-05 | Subestimación del esfuerzo de 11 módulos y 52 RF | Todo el proyecto | 30 % | 6 | $14 018 174 | $4 205 452 |
+| RSG-06 | Vulnerabilidades que expongan datos sensibles o credenciales | Incremento 4 | 15 % | 5 | $11 681 812 | $1 752 272 |
+| RSG-07 | Pérdida de integridad o trazabilidad de artefactos | Todo el proyecto | 10 % | 1 | $2 336 362 | $233 636 |
 | | **Total** | | | | | **$17 873 172** |
 
 ### Presupuesto consolidado
@@ -119,4 +117,4 @@ La curva es casi recta en el tramo central porque el equipo es pequeño y establ
 - **Gantt:** vista **Roadmap** del Project, agrupada por Milestone, con *Start date* y *Target date* de cada actividad.
 - **Diferencias con la referencia de 04b:** H2 se corre una semana porque el incremento 1 es el más grande (79 puntos de historia). H3, H4 y H6 se adelantan una semana porque el incremento 2 es más pequeño de lo que suponía la tabla de 04c. El plazo total no cambia, y la semana 26 queda como margen.
 
-**Conclusión.** Con un costo base de \$221 454 677, una línea base de costos de \$239 327 849 y un presupuesto total de **\$251 294 242**, el prototipo de EventMaster cabe en los seis meses con alta probabilidad. La mayor incertidumbre del cronograma está en la implementación de los incrementos 1 y 3 (σ de 2.00 y 1.83 días), y la mayor contingencia por riesgo técnico corresponde al incremento 3 (R-B, validación QR sin conexión). Estas cifras son las que el PMP y el contrato del Paso 8 deben usar como plazo y valor de referencia.
+**Conclusión.** Con un costo base de \$221 454 677, una línea base de costos de \$239 327 849 y un presupuesto total de **\$251 294 242**, el prototipo de EventMaster cabe en los seis meses con alta probabilidad. La mayor incertidumbre del cronograma está en la implementación de los incrementos 1 y 3 (σ de 2.00 y 1.83 días), y la mayor contingencia por riesgo técnico corresponde al incremento 3 (`RSG-02`, validación QR sin conexión). Estas cifras constituyen el plazo y el valor de referencia consolidados en el PMP y el contrato (Paso 8).
