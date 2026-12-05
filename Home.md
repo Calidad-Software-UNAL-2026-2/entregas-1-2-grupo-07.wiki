@@ -14,9 +14,9 @@ Registren aquí el reparto antes de empezar.
 |---|---|
 |Jchamorrob| Paso 5 — gestión de riesgos |
 |JU4NESZz| Paso 6 — estimación, cronograma y presupuesto |
-|jjuanr| Paso 7 — proceso 1: |
-|juasanchezme| Paso 7 — proceso 2: |
-|Manuelmera| Paso 7 — proceso 3: |
+|jjuanr| Paso 7 — proceso 1: Arquitectura y Diseño |
+|juasanchezme| Paso 7 — proceso 2: Integración|
+|Manuelmera| Paso 7 — proceso 3: Implementación|
 
 ## Estado de la entrega
 
