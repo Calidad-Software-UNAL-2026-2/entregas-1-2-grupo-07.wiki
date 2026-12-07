@@ -117,7 +117,7 @@ El enunciado ya describe el modelo:
 
 ### 4.5 Limitaciones y adaptaciones
 
-- **Normativa:** la ISO/IEC/IEEE 12207:2017 no prescribe un modelo de ciclo de vida concreto; define procesos que se pueden aplicar de forma iterativa o recursiva. _(Antes de citarla en el PMP, verificar la cláusula exacta en el texto de la norma.)_
+- **Normativa:** las cláusulas verificadas de la ISO/IEC/IEEE 12207:2017: 1.4 (Limitations) y 5.4.2 (Life cycle model for the software system) (no prescribe un modelo único), junto con 1.3 (Field of application) y 5.7 (Process application) (aplicación concurrente, iterativa, recursiva e incremental).
 - **Contexto académico:** no hay un cliente real que valide los incrementos; el rol del cliente lo asume el equipo docente en sesiones de revisión y los "usuarios" de las pruebas SUS son usuarios de prueba.
 - **Riesgo propio del modelo — creep de alcance:** que cada revisión añada requisitos. Se controla con el proceso de control de cambios (solicitud → evaluación de impacto → aprobación), que se detalla en el contrato (cláusula de cambios de alcance).
 - **Riesgo propio del modelo — diseño inicial insuficiente:** se mitiga con la Fase 0 acotada y una revisión de arquitectura al cierre de cada incremento.
