@@ -1,6 +1,6 @@
 # Paso 7e — Caracterización del proceso: Implementación
 
-> Página creada a partir del molde [[07b-Molde-Caracterizacion-Proceso]]. Tercer proceso seleccionado en [[07a-Aplicacion-Normativa]].
+> Página creada a partir del molde [[07b-Molde-Caracterizacion-Proceso]]. Ejercicio de *tailoring* del Paso 7 · C (proceso 3).
 
 ---
 
@@ -8,7 +8,7 @@
 
 - **Nombre del proceso:** Implementación (ISO/IEC/IEEE 12207:2017, **6.4.7 Proceso de implementación**). Es el proceso clave del mapa ([[03a-Mapa-Procesos-Caracterizacion]]) en el que se programan los módulos del sistema.
 - **Relacionado con (de la tabla de selección de 07a):** Calidad / Riesgos / Ruta crítica
-- **Justificación de la selección:** Es causa raíz de 3 fallos (11.5 %) y completa el 73.1 % acumulado. Concentra el tramo más largo y variable de la ruta crítica (T2: 11 módulos, 52 RF), y en ella se origina el riesgo de seguridad más grave (`RSG-06`: *Vulnerabilidades que expongan datos sensibles o credenciales*): un error de cifrado expone datos sensibles (RNF-09) aunque el diseño sea correcto.
+- **Justificación de la selección:** Es causa raíz de 4 de los 30 fallos posibles (13.3 %) y completa el 73.3 % acumulado. Concentra el tramo más largo y variable de la ruta crítica (T2: 11 módulos, 52 RF), materializa la compatibilidad multinavegador y móvil desde 360 px (RNF-07), y en ella se origina el riesgo de seguridad más grave (`RSG-06`: *Vulnerabilidades que expongan datos sensibles o credenciales*): un error de cifrado expone datos sensibles (RNF-09) aunque el diseño sea correcto.
 
 ### 1.1 Documentos complementarios
 
@@ -21,7 +21,7 @@
 | [[07c-Proceso-Arquitectura-Diseno]] | Arquitectura, ADR, contratos de interfaz y diseño detallado | Entrada: define qué se construye y cómo |
 | [[07d-Proceso-Integracion]] | Caracterización del proceso de Integración | Recibe los elementos implementados |
 | Issues `[MOD-01]` a `[MOD-11]` y sus `[RF-XX]` | Módulos y 52 requisitos funcionales activos | Lo que se construye en cada incremento |
-| Issues `[RNF-09]`, `[RNF-13]`, `[RNF-14]`, `[RNF-15]`, `[RNF-17]` | Requisitos de calidad que dependen del código | Se comprueban con pruebas unitarias antes de entregar a Integración |
+| Issues `[RNF-07]`, `[RNF-09]`, `[RNF-13]`, `[RNF-14]`, `[RNF-15]`, `[RNF-17]` | Requisitos de calidad que dependen del código | Se comprueban con pruebas unitarias y de componentes antes de entregar a Integración |
 
 ---
 
