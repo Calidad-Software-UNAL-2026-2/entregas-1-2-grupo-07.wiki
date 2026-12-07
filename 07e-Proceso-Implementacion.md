@@ -46,7 +46,6 @@
 | c) 3) Proporcionar los artefactos clave y los elementos de información seleccionados para las líneas base | **No se aplica** | La línea base se establece sobre la *build* integrada de cierre de cada incremento ([[07d-Proceso-Integracion]], 6.4.8.3 c) 3)), no sobre cada elemento por separado. |
 
 ---
-
 ## 3. Caracterización según CMMI
 
 > **Referencia normativa.** Las citas corresponden a la traducción oficial al español de los enunciados del modelo CMMI para Desarrollo, versión 1.3.
@@ -57,7 +56,7 @@
 |---|---|---|
 | **GG 2 Institucionalizar un proceso administrado** — "El proceso se institucionaliza como un proceso administrado." | **Se aplica** | Con cinco personas programando en paralelo, la calidad del código no puede depender del estilo de cada una: el proceso necesita reglas comunes, recursos y control. |
 | GP 2.2 Planificar el proceso — "Establecer y mantener el plan para ejecutar el proceso." | **Se aplica** | Plan por incremento con los módulos a construir, su orden y el criterio de terminado (pruebas en verde, revisión aprobada, evidencia adjunta). |
-| GP 2.3 Proveer recursos — "Proveer los recursos adecuados para ejecutar el proceso, desarrollar los productos de trabajo y proporcionar los servicios del proceso." | **Se aplica** | Entorno de desarrollo, pipeline de CI y los dispositivos de prueba presupuestados (2 teléfonos Android de gama baja y 1 iPhone) para medir el desempeño de la app de validación. |
+| GP 2.3 Proveer recursos — "Proveer los recursos adecuados para ejecutar el proceso, desarrollar los productos de trabajo y proporcionar los servicios del proceso." | **Se aplica** | Entorno de desarrollo, pipeline de CI y los dispositivos de prueba presupuestados (2 teléfonos Android de gama baja y 1 iPhone) para medir el desempeño de la app de validación y comprobar RNF-07 en móviles reales. |
 | GP 2.4 Asignar responsabilidad — "Asignar la responsabilidad y la autoridad para ejecutar el proceso, desarrollar los productos de trabajo y proporcionar los servicios del proceso." | **Se aplica** | Cada módulo tiene un desarrollador responsable y cada Pull Request un revisor distinto del autor. |
 | GP 2.5 Capacitar a las personas — "Capacitar a las personas que ejecutan o apoyan el proceso, según sea necesario." | **Se aplica** | A diferencia de los otros dos procesos, aquí sí hace falta: el cifrado y el manejo de credenciales son la fuente del riesgo `RSG-06`, y un error de programación expone datos aunque el diseño sea correcto. |
 | GP 2.6 Administrar la configuración — "Colocar los productos de trabajo seleccionados del proceso bajo los niveles apropiados de control." | **Se aplica** | Ramas por módulo, rama principal protegida y fusión solo mediante Pull Request aprobado. |
