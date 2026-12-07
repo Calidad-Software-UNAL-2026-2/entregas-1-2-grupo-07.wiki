@@ -46,6 +46,7 @@
 | c) 3) Proporcionar los artefactos clave y los elementos de información seleccionados para las líneas base | **No se aplica** | La línea base se establece sobre la *build* integrada de cierre de cada incremento ([[07d-Proceso-Integracion]], 6.4.8.3 c) 3)), no sobre cada elemento por separado. |
 
 ---
+
 ## 3. Caracterización según CMMI
 
 > **Referencia normativa.** Las citas corresponden a la traducción oficial al español de los enunciados del modelo CMMI para Desarrollo, versión 1.3.
@@ -87,6 +88,7 @@ La revisión entre pares del código se ubica en este proceso porque ocurre mien
 | SP 2.3 Analizar los datos de las revisiones entre pares | **No se aplica** | El análisis estadístico de las revisiones (tiempos, defectos por revisión) excede el alcance de esta entrega. |
 
 ---
+
 ## 4. Narrativa de implementación consolidada
 
 > **Caso de aplicación.** Continúa el caso de [[07c-Proceso-Arquitectura-Diseno]]: la arquitectura está en línea base y el diseño detallado de cada módulo se hace al inicio de su incremento. En este proceso trabajan el **desarrollador backend**, el **desarrollador frontend y móvil**, el **arquitecto de software**, el **responsable de calidad** y el **director del proyecto**. Lo que se construye aquí pasa luego a [[07d-Proceso-Integracion]]. Entre paréntesis se indica la cláusula que respalda cada decisión.
