@@ -1,9 +1,7 @@
 # Paso 7e — Caracterización del proceso: Implementación
 
 > Página creada a partir del molde [[07b-Molde-Caracterizacion-Proceso]]. Ejercicio de *tailoring* del Paso 7 · C (proceso 3).
-
 ---
-
 ## 1. Identificación del proceso
 
 - **Nombre del proceso:** Implementación (ISO/IEC/IEEE 12207:2017, **6.4.7 Proceso de implementación**). Es el proceso clave del mapa ([[03a-Mapa-Procesos-Caracterizacion]]) en el que se programan los módulos del sistema.
@@ -22,9 +20,7 @@
 | [[07d-Proceso-Integracion]] | Caracterización del proceso de Integración | Recibe los elementos implementados |
 | Issues `[MOD-01]` a `[MOD-11]` y sus `[RF-XX]` | Módulos y 52 requisitos funcionales activos | Lo que se construye en cada incremento |
 | Issues `[RNF-07]`, `[RNF-09]`, `[RNF-13]`, `[RNF-14]`, `[RNF-15]`, `[RNF-17]` | Requisitos de calidad que dependen del código | Se comprueban con pruebas unitarias y de componentes antes de entregar a Integración |
-
 ---
-
 ## 2. Caracterización según ISO/IEC/IEEE 12207:2017
 
 > **Referencia normativa.** Las cláusulas seleccionadas corresponden a la traducción literal al español del texto oficial de la sección 6.4.7.3 de la ISO/IEC/IEEE 12207:2017; el número indica actividad y tarea.
@@ -86,9 +82,7 @@ La revisión entre pares del código se ubica en este proceso porque ocurre mien
 | SP 2.1 — "Prepararse para las revisiones entre pares de los productos de trabajo seleccionados." | **Se aplica** | Se define qué se revisa y con qué lista: todo Pull Request se revisa, y los que tocan cifrado, autenticación o sincronización usan una lista de chequeo de seguridad. |
 | SP 2.2 — "Realizar revisiones entre pares de los productos de trabajo seleccionados e identificar los problemas que resulten de ellas." | **Se aplica** | Los hallazgos quedan como comentarios en el Pull Request y se corrigen antes de fusionar (6.4.7.3 c) 1)). |
 | SP 2.3 Analizar los datos de las revisiones entre pares | **No se aplica** | El análisis estadístico de las revisiones (tiempos, defectos por revisión) excede el alcance de esta entrega. |
-
 ---
-
 ## 4. Narrativa de implementación consolidada
 
 > **Caso de aplicación.** Continúa el caso de [[07c-Proceso-Arquitectura-Diseno]]: la arquitectura está en línea base y el diseño detallado de cada módulo se hace al inicio de su incremento. En este proceso trabajan el **desarrollador backend**, el **desarrollador frontend y móvil**, el **arquitecto de software**, el **responsable de calidad** y el **director del proyecto**. Lo que se construye aquí pasa luego a [[07d-Proceso-Integracion]]. Entre paréntesis se indica la cláusula que respalda cada decisión.
