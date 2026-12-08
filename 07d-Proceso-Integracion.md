@@ -8,7 +8,7 @@
 
 - **Nombre del proceso:** Integración (ISO/IEC/IEEE 12207:2017, **6.4.8 Proceso de integración**)
 - **Relacionado con (de la tabla de selección de 07a):** Calidad / Riesgos / Ruta crítica
-- **Justificación de la selección:** Es causa raíz de 6 fallos (23.1 %). EventMaster depende de cuatro servicios externos, dos de ellos aún supuestos (RI-06 pagos, RI-08 mapas), y de que la sincronización del padrón sea idempotente (RNF-16). Además, el check-in en MOD-11 habilita la encuesta de MOD-08, una dependencia entre módulos que solo se prueba al integrar. Los problemas de interfaz aparecen tarde y retrasan T3 y T4.
+- **Justificación de la selección:** Es causa raíz de 6 de los 30 fallos posibles (20.0 %). EventMaster depende de cuatro servicios externos, dos de ellos aún supuestos (RI-06 pagos, RI-08 mapas), y de que la sincronización del padrón sea idempotente (RNF-16). Además, el check-in en MOD-11 habilita la encuesta de MOD-08, una dependencia entre módulos que solo se prueba al integrar. Los problemas de interfaz aparecen tarde y retrasan T3 y T4.
 
 ### 1.1 Documentos complementarios
 
@@ -21,7 +21,7 @@
 | [[06b-Presupuesto-Curva-S]] | Cronograma PERT-CPM, hitos y compras planificadas | Ubica los créditos de *sandbox* (semana 8, previo a `ACT-08`) y dispositivos de prueba (semana 14) |
 | [[07c-Proceso-Arquitectura-Diseno]] | Arquitectura, ADR y contratos de interfaz | Entrada: define qué se ensambla y con qué contratos |
 | [[07e-Proceso-Implementacion]] | Construcción de los módulos | Entrada: entrega los elementos implementados |
-| Issues `[RNF-02]`, `[RNF-08]`, `[RNF-10]`, `[RNF-13]`, `[RNF-15]`, `[RNF-16]` | Requisitos de calidad que dependen de la integración | Características críticas que se chequean al integrar |
+| Issues `[RNF-02]`, `[RNF-06]`, `[RNF-08]`, `[RNF-10]`, `[RNF-13]`, `[RNF-15]`, `[RNF-16]` | Requisitos de calidad que dependen de la integración | Características críticas que se chequean al integrar |
 
 ---
 
@@ -40,7 +40,7 @@
 | a) 5) "Identificar las restricciones de integración que deben incorporarse en los requisitos, la arquitectura o el diseño del sistema/software." | **Se aplica** | Los límites de los proveedores (por ejemplo, cuántos mensajes por minuto acepta el servicio de notificaciones) deben volver a Arquitectura y Diseño antes de construir, no descubrirse en producción. |
 | **b) Realizar la integración: integrar sucesivamente configuraciones de elementos del sistema software hasta sintetizar el sistema completo** — b) 1) "Obtener los elementos del sistema software implementados de acuerdo con los cronogramas acordados." | **Se aplica** | Integración depende de lo que entrega Implementación (tramo T2); recibir los elementos según el cronograma es lo que permite cumplir T3. |
 | b) 2) "Integrar los elementos implementados." | **Se aplica** | Es el núcleo del proceso: frontend React con la API, la API con PostgreSQL, la app de validación con el servicio de sincronización y el backend con los servicios externos. |
-| b) 3) "Comprobar que las interfaces o funciones del software integradas se ejecutan desde el inicio hasta una terminación esperada dentro de un rango esperado de valores de datos." | **Parcial** | Solo se comprueban las interfaces y las características críticas que dependen del ensamblaje (RNF-02 extremo a extremo, RNF-08, RNF-10, RNF-13, RNF-15 y RNF-16). La verificación completa de los RNF corresponde a Verificación y Validación (tramo T4). |
+| b) 3) "Comprobar que las interfaces o funciones del software integradas se ejecutan desde el inicio hasta una terminación esperada dentro de un rango esperado de valores de datos." | **Parcial** | Solo se comprueban las interfaces y las características críticas que dependen del ensamblaje (RNF-02 extremo a extremo, comportamiento base bajo peticiones concurrentes para RNF-06, RNF-08, RNF-10, RNF-13, RNF-15 y RNF-16). La verificación completa de los RNF (incluidas las pruebas de carga a 1 000 usuarios concurrentes de RNF-06) corresponde a Verificación y Validación (tramo T4). |
 | **c) Gestionar los resultados de la integración** — c) 1) "Registrar los resultados de la integración y las anomalías encontradas." | **Se aplica** | Cada anomalía se registra como issue enlazado al módulo y al RNF afectado, para que el historial permita reconstruir qué falló y cómo se resolvió. |
 | c) 2) "Mantener la trazabilidad de los elementos del sistema software integrados." | **Se aplica** | Saber qué versión de cada elemento entró en cada *build* integrada es indispensable para aislar el origen de una anomalía. |
 | c) 3) "Proporcionar los artefactos clave y los elementos de información seleccionados para las líneas base." | **Parcial** | Solo la *build* integrada de cierre de cada incremento entra a línea base (versión candidata que se entrega a Verificación); las *builds* intermedias no. |
@@ -118,7 +118,7 @@ Después de cada ensamblaje hizo los chequeos acordados (**6.4.8.3 b) 3)**, parc
 - **RNF-02 y RNF-10 (Incremento 1):** el registro completo (formulario, pago, confirmación en cola) respondió dentro de los 500 ms medidos extremo a extremo, y las inscripciones de prueba terminaron con éxito incluso cuando se simularon fallos transitorios de la pasarela.
 - **RNF-13 (Incremento 4):** con los banners servidos desde un *sandbox* lento a propósito, la vista del evento siguió cargando primero el contenido principal.
 
-Las pruebas de carga, seguridad y usabilidad no se hicieron aquí: quedaron para Verificación y Validación (tramo T4).
+Las pruebas formales de carga y escalabilidad (RNF-06), seguridad y usabilidad no se hicieron aquí: quedaron para Verificación y Validación (tramo T4).
 
 ### 4.5 Registrar, rastrear y controlar
 
@@ -130,4 +130,4 @@ Como T3 está en la ruta crítica, el director del proyecto revisaba cada semana
 
 Al terminar el tramo T3 de cada incremento, la consultora tenía el sistema ensamblado en *staging*, con sus interfaces revisadas y bajo control de cambios, y con las características críticas que dependen del ensamblaje comprobadas: sincronización idempotente, operación sin conexión, MFA, registro extremo a extremo y banners diferidos. Cada anomalía y cada versión quedó registrada, y la *build* candidata quedó en línea base.
 
-Leídos en conjunto, los procesos seleccionados en [[07a-Aplicacion-Normativa]] forman una sola cadena. Arquitectura y Diseño toma las decisiones que hacen alcanzables los RNF y fija los contratos ([[07c-Proceso-Arquitectura-Diseno]]). Implementación construye los elementos de acuerdo con esos contratos ([[07e-Proceso-Implementacion]]). Integración comprueba que los elementos y los servicios externos funcionen juntos antes de que Verificación y Validación confirme el producto completo. Cada uno ataca una porción de los 26 fallos posibles identificados en el Pareto, y juntos cubren el **73.1 %**.
+Leídos en conjunto, los procesos seleccionados en [[07a-Aplicacion-Normativa]] forman una sola cadena. Arquitectura y Diseño toma las decisiones que hacen alcanzables los RNF y fija los contratos ([[07c-Proceso-Arquitectura-Diseno]]). Implementación construye los elementos de acuerdo con esos contratos ([[07e-Proceso-Implementacion]]). Integración comprueba que los elementos y los servicios externos funcionen juntos antes de que Verificación y Validación confirme el producto completo. Cada uno ataca una porción de los 30 fallos posibles identificados en el Pareto, y juntos cubren el **73.3 %**.
