@@ -10,34 +10,21 @@ Seleccione **como mínimo tres (3)** de las ocho características, teniendo en c
 
 | Característica | ¿Se incluye? (Sí / No) | Justificación | Issue `[CAR-XX]` |
 |---|---|---|---|
-| Adecuación funcional | | | |
-| Eficiencia de desempeño | | | |
-| Compatibilidad | | | |
-| Usabilidad | | | |
-| Fiabilidad | | | |
-| Seguridad | | | |
-| Mantenibilidad | | | |
-| Portabilidad | | | |
+| Adecuación funcional | No | Aunque EventMaster cuenta con 52 RF en 11 módulos, su cumplimiento es binario y ya queda cubierto por los criterios de aceptación de cada historia de usuario y las actas de validación de los incrementos (`H2`–`H5`). El plan de medición cuantitativo de producto prioriza los atributos no funcionales donde reside el mayor riesgo técnico del dominio. | — |
+| Eficiencia de desempeño | Sí | Es un eje crítico del enunciado y de las dos extensiones del equipo: exige carga ≤ 3 s ([#65](https://github.com/Calidad-Software-UNAL-2026-2/entregas-1-2-grupo-07/issues/65)), respuesta ≤ 500 ms en registro ([#66](https://github.com/Calidad-Software-UNAL-2026-2/entregas-1-2-grupo-07/issues/66)), soporte para 1 000 usuarios concurrentes y 100 eventos activos ([#79](https://github.com/Calidad-Software-UNAL-2026-2/entregas-1-2-grupo-07/issues/79)), carga diferida de banners ≤ 400 ms ([#73](https://github.com/Calidad-Software-UNAL-2026-2/entregas-1-2-grupo-07/issues/73)) y validación QR < 300 ms en sitio ([#74](https://github.com/Calidad-Software-UNAL-2026-2/entregas-1-2-grupo-07/issues/74)), todos vinculados a los riesgos `RSG-01` y `RSG-03`. | [#116](https://github.com/Calidad-Software-UNAL-2026-2/entregas-1-2-grupo-07/issues/116) `[CAR-01]` |
+| Compatibilidad | No | Si bien existen cuatro interfaces externas (`RI-06` a `RI-09`) y compatibilidad con navegadores y pantallas desde 360 px ([#80](https://github.com/Calidad-Software-UNAL-2026-2/entregas-1-2-grupo-07/issues/80)), la interoperabilidad con proveedores externos se controla como proceso crítico en **Integración** (`E2-03c-KPI-Integracion`) y la compatibilidad web adaptable se verifica en las pruebas de aceptación de interfaz. | — |
+| Usabilidad | Sí | El modelo verbal establece explícitamente una interfaz intuitiva con puntaje SUS ≥ 80 ([#68](https://github.com/Calidad-Software-UNAL-2026-2/entregas-1-2-grupo-07/issues/68)) y cumplimiento de accesibilidad WCAG 2.1 nivel AA ([#78](https://github.com/Calidad-Software-UNAL-2026-2/entregas-1-2-grupo-07/issues/78)) para asistentes y organizadores. Además, al analizar el dominio bajo ISO/IEC 25010 emerge una necesidad implícita de protección contra errores de operación del usuario en flujos críticos. | [#119](https://github.com/Calidad-Software-UNAL-2026-2/entregas-1-2-grupo-07/issues/119) `[CAR-04]` |
+| Fiabilidad | Sí | El dominio exige alta disponibilidad durante picos de registro (uptime ≥ 99.9 %, [#67](https://github.com/Calidad-Software-UNAL-2026-2/entregas-1-2-grupo-07/issues/67)), tasa de éxito ≥ 95 % ([#71](https://github.com/Calidad-Software-UNAL-2026-2/entregas-1-2-grupo-07/issues/71)), MTBF ≥ 1 000 h ([#81](https://github.com/Calidad-Software-UNAL-2026-2/entregas-1-2-grupo-07/issues/81)) y tolerancia a desconexiones con sincronización idempotente de 0 pases duplicados en el check-in QR ([#75](https://github.com/Calidad-Software-UNAL-2026-2/entregas-1-2-grupo-07/issues/75), [#76](https://github.com/Calidad-Software-UNAL-2026-2/entregas-1-2-grupo-07/issues/76)), mitigando el riesgo más severo (`RSG-02`). Asimismo, revela la necesidad implícita de respaldos periódicos de datos críticos. | [#117](https://github.com/Calidad-Software-UNAL-2026-2/entregas-1-2-grupo-07/issues/117) `[CAR-02]` |
+| Seguridad | Sí | La plataforma administra datos personales de asistentes, controles de aforo y cuentas administrativas, por lo que exige MFA en el 100 % de las cuentas ([#69](https://github.com/Calidad-Software-UNAL-2026-2/entregas-1-2-grupo-07/issues/69)) y cifrado total tanto en servidor ([#70](https://github.com/Calidad-Software-UNAL-2026-2/entregas-1-2-grupo-07/issues/70)) como en el padrón local móvil ([#77](https://github.com/Calidad-Software-UNAL-2026-2/entregas-1-2-grupo-07/issues/77)), directamente asociados al riesgo de seguridad `RSG-06`. | [#118](https://github.com/Calidad-Software-UNAL-2026-2/entregas-1-2-grupo-07/issues/118) `[CAR-03]` |
+| Mantenibilidad | No | Aunque el enunciado menciona MTTR < 24 h ([#72](https://github.com/Calidad-Software-UNAL-2026-2/entregas-1-2-grupo-07/issues/72)), el alcance contractual de EventMaster se acota a entregar un prototipo funcional en 6 meses y excluye explícitamente la operación y el mantenimiento a largo plazo ([[04b-Declaracion-Alcance]]). La calidad interna del código se controla en el proceso crítico de **Implementación** (`E2-03d-KPI-Implementacion`). | — |
+| Portabilidad | No | EventMaster es un desarrollo *greenfield* desplegado como aplicación web en un único entorno productivo en la nube definido desde el alcance (React y PostgreSQL), sin requisitos de migración entre plataformas de servidor ni reemplazo de un sistema heredado. | — |
 
 > **Nota sobre los nombres de la Entrega 1:** el formulario de RNF no usaba exactamente los nombres de la norma. Ubique cada RNF en la característica de la ISO/IEC 25010:2011 que corresponda.
 
 ## 2. Caracterización y medidas (en Issues)
 
-Por cada característica incluida:
-
-1. Cree un issue con el formulario **Característica de calidad** (`[CAR-XX]`): definición adaptada al dominio y necesidades o RNF que la motivan. Asigne al integrante responsable.
-2. Cree **como mínimo dos (2)** medidas de la ISO/IEC 25023:2016 con el formulario **Medida de calidad de producto** (`[MED-XX] <Subcaracterística>: <nombre de la medida>`). Se recomienda que sean de subcaracterísticas distintas, aunque no es obligatorio.
-3. Asocie cada medida a su característica como **sub-issue**. Se hace desde la medida, después de crearla: abra el issue `[MED-XX]` → en el panel derecho, **Relationships** → **Add parent** → busque el issue `[CAR-XX]` y selecciónelo.
-4. Agregue a cada medida el label `origen:rnf` o `origen:implicita`.
-
-Mínimo esperado: **3 características y 6 medidas en total**. Las necesidades implícitas **no modifican** la línea base de requisitos de la Entrega 1: se registran como tales (con el label `origen:implicita`) y muestran qué faltó en el levantamiento de requisitos.
+Las cuatro características seleccionadas se registraron como issues padre (`#116` a `#119`) y sus medidas de calidad de producto bajo ISO/IEC 25023:2016 se gestionan como sub-issues (`[MED-01]` a `[MED-09]`) enlazados a su característica padre y etiquetados con `origen:rnf` u `origen:implicita` (sin modificar la línea base de requisitos de la Entrega 1).
 
 ## 3. Vista "Plan de Medición" del Project
 
-El equipo docente ya agregó al Project del equipo la vista **Plan de Medición** (una tabla filtrada por `label:"tipo:medida-producto"`, con la columna *Labels* visible). Falta un ajuste que debe hacer el equipo, **una sola vez**:
-
-1. Abra el Project del equipo y seleccione la pestaña **Plan de Medición**.
-2. Abra el menú de la vista (la flecha junto al nombre de la pestaña) → **Group by** → **Parent issue**.
-3. Pulse **Save** para guardar la vista.
-
-Así se ven todas las medidas agrupadas bajo su característica, y se distingue a simple vista cuáles provienen de un RNF y cuáles son necesidades implícitas. Una medida que aparece en el grupo *No Parent issue* aún no se ha asociado a su característica.
+El conjunto completo de características y medidas puede consultarse en la pestaña **Plan de Medición** del Project `PMP — grupo-07`, filtrada por `label:"tipo:medida-producto"` y agrupada por `Parent issue`.
