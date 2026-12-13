@@ -8,13 +8,26 @@
 
 ## 0. Disparo
 
-- **Proceso crítico elegido y por qué:** _(nombre del proceso, enlace a su página de KPI `E2-03b-KPI-<Proceso>` o la que corresponda, y razón de la elección)_
-- **Momento del cronograma en que ocurre:** _(hito o actividad, con su número `#NN`)_
-- **KPI que cruzó su umbral de alerta:** _(nombre del KPI, tal como aparece en la página de KPI del proceso)_
-- **Qué pasó:** _(narrativa de la situación)_
-- **Valor observado del KPI (línea base del ciclo):**
-- **Umbral de alerta del KPI:**
+> **Nota de simulación.** El proyecto aún no está en ejecución, así que las situaciones, las fechas de medición y los valores de esta página son **simulados**. Parten de los datos reales del plan: el cronograma PERT del Paso 6, el Registro de Riesgos del Paso 5 y los KPI del Paso 3. Los defectos se nombran D1, D2... porque todavía no existen como issues.
+
+- **Proceso crítico elegido y por qué:** **Integración** (ISO/IEC/IEEE 12207:2017, 6.4.8). KPI en [[E2-03c-KPI-Integracion]]; caracterización en [[07d-Proceso-Integracion]]. Se eligió por tres razones:
+  1. Es el segundo proceso del Pareto de [[07a-Aplicacion-Normativa]] (6 de 30 fallos, 20.0 %) y es causa raíz de RSG-02, el riesgo de mayor valor monetario esperado del proyecto (4 672 725 COP, [[05a-Intro-Gestion-Riesgos]]).
+  2. Sus actividades (ACT-08, ACT-12, ACT-16 y ACT-20, tramo T3) están en la ruta crítica con holgura 0, así que un defecto que se le escapa a la integración no tiene margen de tiempo para corregirse.
+  3. Su KPI de contención de defectos mide algo que se puede mejorar con acciones del propio equipo: qué casos se prueban y con qué herramientas.
+- **Momento del cronograma en que ocurre:** cierre de **ACT-17** ([#98](https://github.com/Calidad-Software-UNAL-2026-2/entregas-1-2-grupo-07/issues/98), verificación y validación del incremento 3, con las pruebas de campo del QR sin conexión), a pocos días del hito H4 (26 de mayo de 2027). Viene después de **ACT-16** ([#97](https://github.com/Calidad-Software-UNAL-2026-2/entregas-1-2-grupo-07/issues/97), integración del incremento 3). Ese es el momento de recolección que fija [[E2-03c-KPI-Integracion]] para KPI-IN2.
+- **KPI que cruzó su umbral de alerta:** **KPI-IN2 — Contención de defectos de interfaz en integración**, definido como DI ÷ (DI + DP) × 100.
+- **Qué pasó:** en ACT-16 el equipo integró en *staging* la app de validación QR con el servicio de sincronización del padrón (MOD-11) y registró **4 defectos de interfaz** (DI = 4). Los chequeos de integración pasaron: dos teléfonos sin conexión validaron el mismo pase y, al reconectar, el servidor respondió "duplicado" a la segunda validación. Pero en las pruebas de campo de ACT-17, con tres dispositivos reales (dos Android de gama baja y un iPhone) y cortes de red reales en una sala, aparecieron **3 defectos de interfaz más** (DP = 3), todos de la sincronización del padrón:
+  - **D1:** un teléfono con el reloj atrasado unos minutos validó un pase que otro ya había usado. Al sincronizar, el servidor ordenó las validaciones por la hora de cada dispositivo y aceptó la equivocada. Se rompe RNF-16.
+  - **D2:** la red se cortó a mitad de un lote de sincronización. El reintento reenvió el lote completo y el servidor marcó como "duplicados" pases del propio dispositivo que ya se habían aceptado en la primera mitad.
+  - **D3:** en el iPhone, al volver de segundo plano con la red recuperada, la cola de sincronización quedó detenida y los pases validados no se enviaron hasta reabrir la app.
+- **Valor observado del KPI (línea base del ciclo):** **KPI-IN2 = 4 ÷ (4 + 3) × 100 = 57.1 %** en el incremento 3.
+- **Umbral de alerta del KPI:** **< 70 %** (la meta es ≥ 85 %). Con unos 7 defectos de interfaz por incremento, 85 % admite como máximo un escape y por debajo de 70 % hay tres o más.
 - **Por qué es una señal real de desviación y no una variación normal:**
+  - **Magnitud.** El valor está 12.9 puntos por debajo del umbral y 27.9 por debajo de la meta. No es un caso límite que un solo defecto explique.
+  - **Tendencia.** Los incrementos anteriores estuvieron dentro de la meta: 87.5 % en el incremento 1 (7 de 8) y 85.7 % en el 2 (6 de 7). Una caída de casi 30 puntos de un incremento al siguiente no se parece al ruido de un conteo que ya oscila entre 85 y 88 %.
+  - **Patrón.** Los tres escapes no son independientes: son de la misma familia (sincronización del padrón con varios dispositivos y fallos combinados, el escenario de RSG-02). Un patrón apunta a un fallo del método de prueba, no a mala suerte.
+  - **Verificación previa de la clasificación**, como pide la sección 5 de [[E2-03c-KPI-Integracion]]: los tres defectos son de interfaz (fallan el contrato y la comunicación entre la app y el servicio de sincronización, no la lógica interna), y el incremento 3 no integró ningún servicio externo nuevo con documentación incompleta.
+  - **Costo.** RSG-02 estima su impacto en 5 días-equipo (11 681 812 COP) y ACT-17 y ACT-18 están en la ruta crítica con holgura 0, así que cada día de corrección desplaza H4 y consume la holgura total del proyecto (6.32 días hábiles, [[06b-Presupuesto-Curva-S]]).
 
 ## 1. Planificar
 
