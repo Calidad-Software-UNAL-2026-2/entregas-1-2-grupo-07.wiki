@@ -33,14 +33,24 @@
 
 ### 1.1 Diagrama de Ishikawa
 
-_(Elabore el diagrama con una herramienta libre e incrústelo aquí arrastrando la imagen al editor. Como mínimo con las categorías personas, proceso y herramientas, más las que el equipo considere; explique cada causa en la tabla.)_
+El efecto analizado es el escape de 3 de 7 defectos de interfaz de la sincronización del padrón a la verificación (KPI-IN2 = 57.1 %). El diagrama se elaboró en **draw.io (diagrams.net)**, una herramienta libre, y se guarda en esta wiki como imagen `.drawio.png`, que lleva dentro una copia editable del diagrama.
+
+**Archivo editable:** [E2-04a-Ishikawa-Integracion.drawio en Google Drive](https://drive.google.com/file/d/1yfNWTs8zkv2aHeifGkEBtYUArFwaj0DQ/view?usp=sharing). También se puede abrir la imagen de abajo directamente en draw.io para modificarla.
+
+![Diagrama de Ishikawa del escape de defectos de interfaz en el incremento 3](E2-04a-Ishikawa-Integracion.drawio.png)
 
 | Categoría | Causa | Explicación |
 |---|---|---|
-| Personas | | |
-| Proceso | | |
-| Herramientas | | |
-| _(otra categoría que el equipo considere)_ | | |
+| Personas | Casos de sincronización escritos solo por el líder de integración | Una sola persona diseñó los casos con su propio modelo mental del contrato. Nadie con otra mirada (calidad, arquitectura o móvil) los revisó antes de ejecutarlos, y por eso faltaron los fallos que él no imaginó. |
+| Personas | El equipo móvil no tenía experiencia probando iOS sin conexión | El comportamiento de Safari y del iPhone al pasar a segundo plano y recuperar la red es poco conocido para el equipo. Nadie pensó en ese caso (D3) al definir qué probar. |
+| Proceso | Criterio de salida genérico: sin matriz de casos por riesgo | El plan de integración ([[07d-Proceso-Integracion]], 6.4.8.3 a) 2)) dice que la integración sale cuando "pasan los chequeos de interfaz", pero no dice cuáles. Sin una lista de casos obligatorios, el criterio se cumple con el camino feliz. |
+| Proceso | Casos derivados del contrato, no del escenario de RSG-02 | Los casos salieron de lo que el contrato describe (clave de idempotencia y respuesta "duplicado"). El Registro de Riesgos, que dice cómo es el recinto real (red inestable, varios dispositivos), no se usó para decidir qué probar. |
+| Herramientas | El simulador corta la red pero no desfasa los relojes | Reproduce el corte de red, pero todos los teléfonos de prueba compartían hora sincronizada. Eso hizo imposible provocar D1. |
+| Herramientas | No interrumpe la red a mitad de un lote; las pruebas de contrato son básicas | El simulador corta entre lotes y no durante uno, y las pruebas de contrato del pipeline cubren la clave de idempotencia y el "duplicado" simple. Ninguna ejerce el reintento de un lote enviado solo en parte (D2). |
+| Contrato de interfaz | No define el orden de validaciones con relojes distintos | El contrato de sincronización no dice si el servidor ordena por la hora del dispositivo o por su propia hora de recepción. Cada componente supuso una cosa distinta. |
+| Contrato de interfaz | No define el reintento de un lote enviado solo en parte | El contrato prevé "pase duplicado", pero no distingue un duplicado real (otro dispositivo) de un reenvío del mismo dispositivo. |
+| Dispositivos y entorno | Teléfonos reales llegan en la semana 14 y se usan al final del incremento | Los dispositivos de prueba se compraron en la semana 14, pero solo entraron en las pruebas de campo de ACT-17. Durante la integración (ACT-16) la validación se hizo casi siempre en emulador. |
+| Dispositivos y entorno | Chequeos de integración en emulador y navegador de escritorio | Un emulador no reproduce la suspensión de una app en un iPhone ni el comportamiento real de la cámara y del almacenamiento (el mismo límite que ya identificó RSG-02). |
 
 ### 1.2 Cinco porqués
 
