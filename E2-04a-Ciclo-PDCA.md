@@ -123,13 +123,22 @@ Nueva medición (simulada) de KPI-IN2 al cerrar ACT-21 ([#102](https://github.co
 
 ## 4. Actuar
 
-**Si la mejora es suficiente**, indique qué se **estandariza**:
+**La mejora es suficiente** (85.7 % frente a una meta de 85 %), aunque con poco margen. Por eso se estandariza el método y además se mantiene vigilancia sobre el KPI. Los cambios se incorporan a los artefactos al consolidar el PMP v2.0 (Paso 6, con su historial de revisiones).
 
 | Artefacto (definición del proceso de la Entrega 1, sección del PMP, plantilla o práctica del equipo) | Cambio que se estandariza |
 |---|---|
-| | |
+| [[07d-Proceso-Integracion]], actividad 6.4.8.3 a) 2) y criterio de salida de b) 3) (CMMI PI SP 1.3) | La preparación de cada incremento produce una **matriz de casos de interfaz** derivada del Registro de Riesgos y de los RNF del incremento, revisada por otra persona. El criterio de salida pasa de "los chequeos de interfaz pasan" a "el 100 % de los casos críticos de la matriz se ejecutó, con al menos un iPhone y un Android reales, y no hay anomalías críticas abiertas". |
+| [[03a-Mapa-Procesos-Caracterizacion]], proceso de Integración | Entre las **entradas** se agrega el Registro de Riesgos; entre las **salidas**, la matriz de casos de interfaz aprobada. |
+| [[08a-PMP]], secciones 4.1 (modelo de procesos) y 8.3 (gestión de riesgos) | Se declara que cada riesgo cuyo tratamiento depende de la integración se convierte en casos de interfaz de la matriz. Se agrega la fila correspondiente al historial de revisiones. |
+| Plantilla de los issues de integración (ACT-08, ACT-12, ACT-16 y ACT-20) | Dos casillas obligatorias: "matriz aprobada por otra persona" (antes de empezar) y "casos críticos ejecutados" (para cerrar). |
+| Práctica **PR-2** de [[E2-05a-Practicas-Mejora-Continua]] | Las pruebas de contrato del pipeline incorporan los casos automatizables de la matriz: reloj desfasado y reenvío de lote parcial. Así se detectan en el Pull Request y no al ensamblar. |
+| Práctica **PR-4** de [[E2-05a-Practicas-Mejora-Continua]] | La retrospectiva revisa la matriz al iniciar cada incremento y agrega los casos que corresponden a los defectos que escaparon. Con esto, la matriz aprende como lo hace la lista de chequeo de PR-3. |
+| Contrato de interfaz de sincronización (ADR-01, [[07c-Proceso-Arquitectura-Diseno]]) | Versión 1.1: hora local con desfase medido, e identificadores de dispositivo y de lote. No modifica el contrato comercial [[08b-Contrato]]: es un detalle técnico dentro de lo que el RNF-16 ya exige. |
+| Recursos de integración (GP 2.3, [[07d-Proceso-Integracion]]) | Se solicita un **segundo iPhone de prueba**, para que los casos críticos de iOS no dependan de turnos. Se registra en el tablero de dependencias de la práctica PR-5. |
 
-**Si no lo es**, registre la lección aprendida y describa el siguiente ciclo propuesto (no es necesario simularlo):
+**Qué se sigue vigilando.** Tres puntos, para confirmar que la mejora es real y no una medición afortunada:
+- KPI-IN2 se vuelve a medir en H6, con todos los defectos de interfaz del proyecto, y en cada retrospectiva se compara su tendencia.
+- Si cae por debajo de 85 % otra vez, se revisa si la causa es una interfaz que la matriz no cubre, como el escape de banners (MOD-10), y se abre un nuevo ciclo.
+- Para el escape de MOD-10, se agrega a la matriz un caso de validación de formato y peso de los recursos publicitarios, alineado con lo que el contrato ya exige a los banners (cláusula 9).
 
-- **Lección aprendida:**
-- **Siguiente ciclo propuesto:**
+**Lección aprendida.** Probar más no es lo mismo que probar lo correcto: el equipo ya ejecutaba chequeos de interfaz, pero sobre lo que el contrato describía y no sobre lo que el riesgo anticipaba. El criterio de salida debe obligar a que cada riesgo del Registro llegue a un caso concreto.
