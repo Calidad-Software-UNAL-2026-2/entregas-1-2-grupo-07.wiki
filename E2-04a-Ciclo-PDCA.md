@@ -79,12 +79,19 @@ La respuesta 5 es una causa que el equipo controla: es un paso de su propio proc
 
 ### 1.4 Plan de acción
 
-| Acción | Responsable | Plazo |
-|---|---|---|
-| | | |
-| | | |
+Todas las acciones atacan la hipótesis de 1.3: que los casos de interfaz se deriven de los riesgos, los revise otra persona y el criterio de salida los exija. Los roles son los del equipo (ver [[07d-Proceso-Integracion]] y [[08a-PMP]], sección 4.6.3).
 
-- **Valor del KPI que se espera alcanzar:**
+| # | Acción | Responsable | Plazo |
+|---|---|---|---|
+| A1 | Escribir la **matriz de casos de interfaz** del incremento 4: una fila por riesgo o RNF que dependa del ensamblaje (RSG-01, RSG-03, RSG-04, RNF-02, RNF-06 en comportamiento base, RNF-10 y RNF-13), con el escenario real, el caso, el resultado esperado y el dispositivo o herramienta. Incluir D1, D2 y D3 como casos de regresión de MOD-11. | Líder de integración (desarrollador backend) | Antes de iniciar ACT-20 ([#101](https://github.com/Calidad-Software-UNAL-2026-2/entregas-1-2-grupo-07/issues/101)), con 5 días hábiles de anticipación, igual que los habilitadores de KPI-IN1 |
+| A2 | **Revisión de la matriz por otra persona**: sesión de 45 minutos con el responsable de calidad, el arquitecto y el desarrollador móvil. Cada caso se marca como crítico o no crítico. | Responsable de calidad | 3 días hábiles antes de iniciar ACT-20 |
+| A3 | **Ampliar el simulador de red** para que provoque lo que faltó: desfase de reloj configurable por dispositivo y corte de la red a mitad de un lote de sincronización. | Líder de integración, con el desarrollador frontend y móvil | 5 días hábiles, durante ACT-18 y ACT-19, antes de ACT-20 |
+| A4 | **Cerrar los huecos del contrato de sincronización** (ADR-01): cada dispositivo envía con cada validación su hora local y el desfase medido contra el servidor en su última conexión, y el servidor ordena con la hora corregida (si el desfase supera un umbral, registra una anomalía); además, cada lote lleva un identificador de dispositivo y de lote para distinguir un reenvío del mismo dispositivo de un duplicado real. Publicar la nueva versión del contrato. | Arquitecto de software | Durante ACT-18 (revisión del incremento 3) |
+| A5 | **Modificar el criterio de salida** del plan de integración: la integración de un incremento solo termina cuando se ejecutó el 100 % de los casos críticos de la matriz, con al menos una corrida en un iPhone y en un Android reales, y sin anomalías críticas abiertas. | Líder de integración; aprueba el director del proyecto | Antes de iniciar ACT-20 |
+
+- **Alcance del piloto:** se aplica primero a la regresión de MOD-11 (corrección de D1 a D3 sobre el contrato nuevo) y a la integración del incremento 4 (ACT-20), sin cambiar nada más del proceso.
+- **Esfuerzo estimado:** unos 3.5 días-persona entre las cinco acciones (≈ 0.7 días-equipo a 2 336 362 COP por día-equipo), que se cubren con la contingencia de RSG-02, cuyo impacto estimado es de 5 días-equipo.
+- **Valor del KPI que se espera alcanzar:** **KPI-IN2 ≥ 85 %** en el incremento 4, medido al cerrar ACT-21 ([#102](https://github.com/Calidad-Software-UNAL-2026-2/entregas-1-2-grupo-07/issues/102)). Es la meta del Paso 3 y supone que, de unos 7 defectos de interfaz, escape como máximo uno.
 
 ## 2. Hacer
 
