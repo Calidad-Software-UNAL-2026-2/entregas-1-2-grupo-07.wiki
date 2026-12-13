@@ -110,12 +110,16 @@ El plan se ejecutó como **piloto acotado**: no se tocó el proceso de los incre
 
 ## 3. Verificar
 
-| Línea base | Meta | Valor nuevo (simulado) |
-|---|---|---|
-| | | |
+Nueva medición (simulada) de KPI-IN2 al cerrar ACT-21 ([#102](https://github.com/Calidad-Software-UNAL-2026-2/entregas-1-2-grupo-07/issues/102), verificación y validación del incremento 4), con la misma fórmula y la misma clasificación de defectos que en el disparo. En el incremento 4 se registraron **6 defectos de interfaz durante la integración (DI = 6)** y **1 después, en ACT-21 (DP = 1)**: KPI-IN2 = 6 ÷ (6 + 1) × 100 = **85.7 %**.
 
-- **Comparación con la línea base y con la meta:**
-- **¿Se confirma la hipótesis?**
+| Línea base (incremento 3) | Meta | Valor nuevo (simulado, incremento 4) |
+|---|---|---|
+| 57.1 % (4 de 7) | ≥ 85 % | **85.7 %** (6 de 7) |
+
+- **Comparación con la línea base y con la meta:** el KPI subió 28.6 puntos frente a la línea base y quedó 15.7 puntos por encima del umbral de alerta (70 %). Supera la meta por apenas 0.7 puntos.
+- **¿Se confirma la hipótesis?** **Sí, con reservas.**
+  - *A favor.* Cuatro de los seis defectos hallados en integración salieron de casos que antes no existían (relojes desfasados, lote parcial, reanudación en iPhone real y pérdida del almacenamiento local). Con el procedimiento anterior probablemente se habrían detectado en verificación. Además, D1, D2 y D3 no reaparecieron.
+  - *Reservas.* (1) Con unos 7 defectos por incremento, un defecto más o menos mueve el KPI unos 14 puntos (5 de 7 daría 71.4 %), así que una sola medición no prueba una tendencia. (2) El único escape fue un defecto del flujo de banners (MOD-10): un recurso publicitario con un formato que el contrato de interfaz no preveía. Ningún caso de la matriz lo cubría, porque ese tipo de interfaz no figuraba en los riesgos que la alimentaron. Eso muestra el límite del método: la matriz solo es tan completa como los riesgos y los RNF de los que sale. (3) El costo fue +0.33 días en ACT-20 y 3.5 días-persona de preparación.
 
 ## 4. Actuar
 
