@@ -95,7 +95,18 @@ Todas las acciones atacan la hipótesis de 1.3: que los casos de interfaz se der
 
 ## 2. Hacer
 
-_(Narre cómo se ejecutó el plan, preferiblemente a pequeña escala o como piloto, y qué desviaciones ocurrieron.)_
+El plan se ejecutó como **piloto acotado**: no se tocó el proceso de los incrementos 1 y 2 ya cerrados, y solo se aplicó a la corrección de MOD-11 y a la integración del incremento 4.
+
+1. **Contrato de sincronización (A4).** Durante ACT-18, el arquitecto publicó la versión 1.1 del contrato: cada validación viaja con la hora local y el desfase medido contra el servidor, y cada lote lleva identificador de dispositivo y de lote. Con eso el servidor distingue un reenvío del mismo teléfono de un duplicado real.
+2. **Simulador de red (A3).** Se estimaron 2 días y tomó **3.5**. El desfase de reloj por dispositivo fue sencillo. Cortar la red a mitad de un lote exigió poner un *proxy* entre la app y el servicio de sincronización. *Desviación:* se recortó el alcance y no se simuló la suspensión de una app en iOS. Ese caso quedó en la matriz como prueba obligatoria en el iPhone real.
+3. **Matriz de casos (A1) y su revisión (A2).** La primera versión tenía 26 casos. En la sesión de 45 minutos con calidad, arquitectura y el desarrollador móvil se descartaron los repetidos y se agregaron dos: pérdida del almacenamiento local del navegador y cámara sin permiso al reabrir la app. La matriz final tuvo **18 casos, 12 de ellos críticos**, cada uno con su riesgo o RNF de origen.
+4. **Criterio de salida (A5).** El director del proyecto aprobó el criterio nuevo: 100 % de los casos críticos ejecutados, al menos una corrida en un iPhone y en un Android reales y ninguna anomalía crítica abierta.
+5. **Ejecución.** Primero se repitieron D1, D2 y D3 contra el contrato 1.1 y los tres pasaron. Luego se integró el incremento 4 (ACT-20) ejecutando los 18 casos.
+
+**Desviaciones respecto del plan:**
+- El simulador costó 1.5 días más de lo previsto. Se absorbió con la contingencia de RSG-02 y sin tocar la ruta crítica, porque ocurrió durante ACT-19.
+- El iPhone de prueba lo compartían el desarrollador móvil y el líder de integración, y hubo que esperar un día para los casos críticos de iOS. Se resolvió con un turno de uso, pero muestra que un solo iPhone es un cuello de botella.
+- La integración con la matriz duró **3.5 días hábiles frente a un TE de 3.17**, es decir, +0.33 días. Eso es menos que σ = 0.50 de ACT-20, así que no cruza el umbral de KPI-IN3, pero es el costo en tiempo de probar más.
 
 ## 3. Verificar
 
