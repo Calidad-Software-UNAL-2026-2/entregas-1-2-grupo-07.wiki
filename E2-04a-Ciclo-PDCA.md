@@ -54,19 +54,28 @@ El efecto analizado es el escape de 3 de 7 defectos de interfaz de la sincroniza
 
 ### 1.2 Cinco porqués
 
-Causa o causas seleccionadas del Ishikawa:
+Causas seleccionadas del Ishikawa: las de **Proceso** (criterio de salida genérico y casos derivados del contrato), porque son las que explican por qué las de Herramientas y de Dispositivos no se notaron a tiempo. Las demás causas (simulador, contrato, teléfonos) son consecuencias de no haber decidido qué probar.
 
 | # | ¿Por qué? | Respuesta |
 |---|---|---|
-| 1 | | |
-| 2 | | |
-| 3 | | |
-| 4 | | |
-| 5 | | |
+| 1 | ¿Por qué 3 de los 7 defectos de interfaz se detectaron en verificación y no en integración? | Porque los chequeos de ACT-16 no incluyeron los casos que los provocan: relojes desfasados (D1), corte de red a mitad de un lote (D2) y reanudación en un iPhone real (D3). |
+| 2 | ¿Por qué no los incluyeron? | Porque los casos de sincronización se escribieron a partir de lo que el contrato describe (clave de idempotencia y "duplicado" simple), y no a partir del escenario que RSG-02 describe: varios dispositivos reales, red inestable y fallos combinados. |
+| 3 | ¿Por qué se escribieron desde el contrato y no desde el riesgo? | Porque el criterio de salida del plan de integración (6.4.8.3 a) 2) en [[07d-Proceso-Integracion]]) es genérico: dice que los chequeos de interfaz deben pasar, pero no exige una lista de casos ni de dónde salen. El líder cumplió el criterio tal como estaba escrito. |
+| 4 | ¿Por qué el criterio no exige esa lista? | Porque el plan de integración se escribió una sola vez en la Fase 0. Al iniciar cada incremento se revisa el orden de ensamblaje (PI SP 1.1), pero no se actualizan los casos con los riesgos del Registro. |
+| 5 | ¿Por qué no se actualizan los casos con los riesgos? | Porque el procedimiento de integración no tiene un paso, ni un responsable, que derive los casos de interfaz del Registro de Riesgos y de los RNF del incremento, y que otra persona los revise antes de integrar. |
+
+La respuesta 5 es una causa que el equipo controla: es un paso de su propio procedimiento, que puede escribir, asignar y verificar. No termina en factores externos como el cliente o los proveedores.
 
 ### 1.3 Hipótesis de causa raíz
 
-_(Puede agrupar varias causas; justifique su elección.)_
+> **Hipótesis.** La contención de defectos de interfaz fue baja porque el procedimiento de integración no obliga a derivar, al inicio de cada incremento, una matriz de casos de interfaz a partir de los riesgos y los RNF del incremento, ni a que otra persona la revise. Sin esa matriz, el criterio de salida se cumple con el camino feliz, y las herramientas y los dispositivos de prueba se usan solo para lo que alguien pensó probar.
+
+**Por qué esta causa y no las otras.** Se agrupan tres causas del Ishikawa bajo una sola raíz de proceso: el criterio de salida genérico, los casos derivados solo del contrato y la ausencia de revisión por otra persona.
+- *Simulador sin relojes ni cortes a mitad de lote:* es un síntoma. Una matriz de casos habría pedido provocar D1 y D2 y habría hecho visible la brecha de la herramienta.
+- *Contrato que no define el orden con relojes distintos:* también es un síntoma. Esos huecos se habrían descubierto al escribir los casos "reloj atrasado" y "lote parcial". La corrección del contrato es una acción, pero no la causa.
+- *Falta de experiencia en iOS:* se mitiga cuando alguien revisa los casos junto con el equipo móvil. Contratar o capacitar no está al alcance del equipo en el plazo del proyecto.
+
+**Cómo se puede comprobar.** Si la hipótesis es cierta, al aplicar la matriz en el siguiente ensamblaje la mayoría de los defectos de interfaz aparecerá dentro de la integración y KPI-IN2 subirá hacia la meta de 85 %. Si no se cumple, la causa no era el método de selección de casos.
 
 ### 1.4 Plan de acción
 
