@@ -10,7 +10,7 @@ Cada escenario indica el **actor** (de la Entrega 1, página [[02b-Actores]]), l
 
 | Escenario | Actor | Tarea | Condiciones |
 |---|---|---|---|
-| ESC-01 | Asistente (Participante) | Buscar un evento, seleccionar tipo de entrada, diligenciar el formulario de registro y completar el pago en línea. | Navegador web móvil en un teléfono inteligente bajo un pico de alta concurrencia (apertura de venta de boletería), con tiempo límite de reserva de cupo y conexión con pasarela de pagos externa. |
+| ESC-01 | Asistente | Buscar un evento, seleccionar tipo de entrada, diligenciar el formulario de registro y completar el pago en línea. | Navegador web móvil en un teléfono inteligente bajo un pico de alta concurrencia (apertura de venta de boletería), con tiempo límite de reserva de cupo y conexión con pasarela de pagos externa. |
 | ESC-02 | Personal logístico del organizador | Escanear el código QR de la entrada de los asistentes y registrar su ingreso al recinto. | Dispositivo móvil en el punto de acceso físico del evento, bajo condiciones de conectividad intermitente o sin conexión a internet (modo *offline*), alta afluencia de público en fila e iluminación ambiental variable. |
 | ESC-03 | Organizador de eventos | Configurar un evento con múltiples sesiones y tipos de entrada, y consultar los reportes de recaudos y asistencia. | Computador de escritorio con navegador web en entorno de oficina, manejando datos personales de asistentes, transacciones financieras y reglas de aforo máximo. |
 
@@ -27,8 +27,6 @@ Seleccione **como mínimo tres (3)** de las cinco características, teniendo en 
 | Cobertura del contexto | Sí | Los eventos presenciales se desarrollan en recintos heterogéneos (sótanos, estadios, espacios abiertos) donde la conectividad móvil falla con frecuencia y participan usuarios con distintos dispositivos y niveles de accesibilidad. El sistema debe operar sin degradarse en modo *offline*. |
 
 ## 3. Medidas de calidad en uso
-
-Como mínimo **una medida de la ISO/IEC 25022:2016 por característica seleccionada** (mínimo 3 en total). El objetivo usa la plantilla de Basili, desde el punto de vista del actor del escenario: *"Analizar [el sistema o módulo] con el propósito de evaluarlo con respecto a [característica], desde el punto de vista de [actor], en el contexto de [escenario]"*.
 
 Como mínimo **una medida de la ISO/IEC 25022:2016 por característica seleccionada** (mínimo 3 en total). El objetivo usa la plantilla de Basili, desde el punto de vista del actor del escenario: *"Analizar [el sistema o módulo] con el propósito de evaluarlo con respecto a [característica], desde el punto de vista de [actor], en el contexto de [escenario]"*.
 
