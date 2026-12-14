@@ -20,11 +20,11 @@ Seleccione **como mínimo tres (3)** de las cinco características, teniendo en 
 
 | Característica | ¿Se incluye? (Sí / No) | Justificación |
 |---|---|---|
-| Efectividad | | |
-| Eficiencia | | |
-| Satisfacción | | |
-| Ausencia de riesgo | | |
-| Cobertura del contexto | | |
+| Efectividad | Sí | Es crítica para EventMaster porque el valor central del sistema depende de que los asistentes logren completar su inscripción sin abandonos por errores y de que el staff valide correctamente las entradas en puerta sin rechazos falsos. Se alinea con los RNF de usabilidad y fiabilidad de la Entrega 1. |
+| Eficiencia | Sí | La agilidad en la inscripción evita que expire la reserva temporal de cupos durante picos de demanda, y la rapidez en la lectura de códigos QR evita filas y congestión en el acceso al recinto. Se vincula directamente con los RNF de rendimiento y tiempos de respuesta definidos en el modelo verbal. |
+| Satisfacción | No | Aunque la experiencia de usuario es relevante, en el alcance operativo de la Entrega 2 se priorizan características objetivas de éxito de tarea, rapidez y mitigación de pérdidas sobre métricas subjetivas de percepción (como encuestas SUS), dado que el uso por parte de asistentes y staff es transaccional y orientado a eventos puntuales. |
+| Ausencia de riesgo | Sí | EventMaster procesa pagos en línea y gestiona datos personales y credenciales de acceso. Un fallo transaccional (cobros duplicados o sobreventa de aforo) o una brecha de confidencialidad genera impacto económico y legal directo para el organizador y los asistentes. |
+| Cobertura del contexto | Sí | Los eventos presenciales se desarrollan en recintos heterogéneos (sótanos, estadios, espacios abiertos) donde la conectividad móvil falla con frecuencia y participan usuarios con distintos dispositivos y niveles de accesibilidad. El sistema debe operar sin degradarse en modo *offline*. |
 
 ## 3. Medidas de calidad en uso
 
