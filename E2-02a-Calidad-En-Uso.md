@@ -10,9 +10,9 @@ Cada escenario indica el **actor** (de la Entrega 1, página [[02b-Actores]]), l
 
 | Escenario | Actor | Tarea | Condiciones |
 |---|---|---|---|
-| ESC-01 | | | |
-| ESC-02 | | | |
-| ESC-03 | | | |
+| ESC-01 | Asistente (Participante) | Buscar un evento, seleccionar tipo de entrada, diligenciar el formulario de registro y completar el pago en línea. | Navegador web móvil en un teléfono inteligente bajo un pico de alta concurrencia (apertura de venta de boletería), con tiempo límite de reserva de cupo y conexión con pasarela de pagos externa. |
+| ESC-02 | Staff de acceso (Operador en puerta) | Escanear el código QR de la entrada de los asistentes y registrar su ingreso al recinto. | Dispositivo móvil en el punto de acceso físico del evento, bajo condiciones de conectividad intermitente o sin conexión a internet (modo *offline*), alta afluencia de público en fila e iluminación ambiental variable. |
+| ESC-03 | Organizador del evento | Configurar un evento con múltiples sesiones y tipos de entrada, y consultar los reportes de recaudos y asistencia. | Computador de escritorio con navegador web en entorno de oficina, manejando datos personales de asistentes, transacciones financieras y reglas de aforo máximo. |
 
 ## 2. Selección de características de calidad en uso
 
